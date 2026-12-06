@@ -1,0 +1,3111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#120D0A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="خُرام | Khram">
+    <meta name="application-name" content="Khram">
+    <meta name="description" content="خُرام (Khram) — رفيقك الذكي لتحضير القهوة المختصة V60 وحساب الكافيين اليومي">
+    <title>خُرام | Khram</title>
+
+    <!-- Inline SVG App Icon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23120D0A'/%3E%3Cpath d='M25 28h50l-20 36v14H45V64L25 28z' fill='none' stroke='%23D8A35D' stroke-width='6' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='86' r='4' fill='%23D8A35D'/%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Reem Kufi (Brand), Tajawal (Arabic UI), Outfit (English UI & Numerals) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: '#120D0A',
+                        roast: '#1E1611',
+                        roastLight: '#291F18',
+                        amberGold: '#D8A35D',
+                        copper: '#A66A38',
+                        cream: '#F5EFE6',
+                        latte: '#A89B8C',
+                        lightBg: '#FBF8F3',
+                        lightCard: '#FFFFFF',
+                        lightText: '#231812',
+                        lightMuted: '#78685B'
+                    },
+                    fontFamily: {
+                        ar: ['Tajawal', 'sans-serif'],
+                        en: ['Outfit', 'sans-serif'],
+                        brandAr: ['Reem Kufi', 'Tajawal', 'sans-serif'],
+                        brandEn: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-top: env(safe-area-inset-top, 0px);
+        }
+
+        body {
+            font-family: 'Tajawal', 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+
+        html[lang="en"] body {
+            font-family: 'Outfit', 'Tajawal', sans-serif;
+        }
+
+        .tabular-nums {
+            font-family: 'Outfit', sans-serif;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Brand Wordmark — "خُرام" / "Khram" */
+        .brand-wordmark {
+            font-family: 'Reem Kufi', 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #FDE68A 0%, #D8A35D 48%, #A66A38 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(216, 163, 93, 0.32));
+            letter-spacing: 0.02em;
+            line-height: 1.25;
+        }
+
+        html[lang="en"] .brand-wordmark {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+        }
+
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(216, 163, 93, 0.22);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FDE68A, #D8A35D);
+            border: 2px solid #120D0A;
+            margin-top: -7px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Subtle Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(216, 163, 93, 0.25);
+            border-radius: 999px;
+        }
+
+        /* Smooth View Fade */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.22s ease-out;
+        }
+        .view-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bottom-nav-spacer {
+            padding-bottom: calc(5.5rem + var(--safe-bottom));
+        }
+    </style>
+</head>
+<body class="bg-lightBg text-lightText dark:bg-espresso dark:text-cream min-h-screen transition-colors duration-300 selection:bg-amberGold/30">
+
+    <!-- ==================== TOP BAR ==================== -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-lightBg/85 dark:bg-espresso/85 border-b border-black/5 dark:border-white/5 pt-[var(--safe-top)]">
+        <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+            <!-- Brand -->
+            <button onclick="navigate('home')" class="flex items-center gap-2.5 text-start focus:outline-none group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amberGold/20 to-copper/20 border border-amberGold/30 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5 text-amberGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 5h16l-6.5 11v4h-3v-4L4 5z"/>
+                        <circle cx="12" cy="22" r="1" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span id="header-brand" class="brand-wordmark text-2xl sm:text-3xl font-bold select-none">خُرام</span>
+            </button>
+
+            <!-- Live Clock + Theme + Profile -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Live Digital Clock -->
+                <div id="live-clock" class="tabular-nums text-xs sm:text-sm font-semibold px-2.5 py-1.5 rounded-xl bg-black/5 dark:bg-roast border border-black/5 dark:border-white/5 text-lightText dark:text-cream/90 whitespace-nowrap">
+                    --:--:--
+                </div>
+
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" id="theme-toggle-btn" aria-label="Toggle Theme" class="w-9 h-9 rounded-xl bg-black/5 dark:bg-roast border border-black/5 dark:border-white/5 flex items-center justify-center text-base hover:border-amberGold/40 transition-colors">
+                    🌙
+                </button>
+
+                <!-- Profile & Settings -->
+                <button onclick="openProfileModal()" aria-label="Profile and Settings" class="w-9 h-9 rounded-xl bg-amberGold/15 border border-amberGold/30 flex items-center justify-center text-base hover:bg-amberGold/25 transition-colors">
+                    👤
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="max-w-3xl mx-auto px-4 pt-5 bottom-nav-spacer">
+
+        <!-- ==================== 1. HOME VIEW ==================== -->
+        <section id="view-home" class="view-section active space-y-5">
+            <!-- Greeting Card -->
+            <div class="rounded-2xl p-5 bg-gradient-to-br from-amberGold/15 via-roast/5 to-copper/10 dark:from-roast dark:via-roast dark:to-roastLight border border-amberGold/20 shadow-sm">
+                <p id="home-subtitle" class="text-xs font-semibold text-copper dark:text-amberGold uppercase tracking-wider mb-1">رفيقك للقهوة المختصة</p>
+                <h1 id="home-greeting" class="text-2xl sm:text-3xl font-extrabold text-lightText dark:text-cream">مرحباً بك</h1>
+                <p id="home-prompt" class="text-sm text-lightMuted dark:text-latte mt-1.5">اختر طريقة تحضيرك اليوم واستمتع بكوب متوازن.</p>
+            </div>
+
+            <!-- Two Primary Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Ready Recipes -->
+                <button onclick="navigate('recipes')" class="group text-start rounded-2xl p-5 bg-lightCard dark:bg-roast border border-black/5 dark:border-white/5 hover:border-amberGold/50 shadow-sm hover:shadow-md transition-all active:scale-[0.99]">
+                    <div class="w-12 h-12 rounded-2xl bg-amberGold/15 border border-amberGold/25 flex items-center justify-center text-2xl mb-3.5 group-hover:scale-105 transition-transform">
+                        ☕
+                    </div>
+                    <h2 data-i18n="homeReadyTitle" class="text-lg font-bold text-lightText dark:text-cream">وصفات جاهزة</h2>
+                    <p data-i18n="homeReadyDesc" class="text-xs sm:text-sm text-lightMuted dark:text-latte mt-1 leading-relaxed">وصفات عالمية ومعتمدة (حار وبارد) مع مؤقت حي وإمكانية حفظ وصفاتك.</p>
+                </button>
+
+                <!-- Self Brew -->
+                <button onclick="navigate('selfbrew')" class="group text-start rounded-2xl p-5 bg-lightCard dark:bg-roast border border-black/5 dark:border-white/5 hover:border-amberGold/50 shadow-sm hover:shadow-md transition-all active:scale-[0.99]">
+                    <div class="w-12 h-12 rounded-2xl bg-copper/15 border border-copper/25 flex items-center justify-center text-2xl mb-3.5 group-hover:scale-105 transition-transform">
+                        ✍️
+                    </div>
+                    <h2 data-i18n="homeSelfTitle" class="text-lg font-bold text-lightText dark:text-cream">تحضير ذاتي</h2>
+                    <p data-i18n="homeSelfDesc" class="text-xs sm:text-sm text-lightMuted dark:text-latte mt-1 leading-relaxed">صمّم كوبك بنفسك حسب القوام وعدد الصبات، واحفظه كوصفة خاصة بك.</p>
+                </button>
+            </div>
+
+            <!-- Secondary Cards: Improve My Coffee + Quick Caffeine Status -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Improve My Coffee -->
+                <button onclick="navigate('improve')" class="group text-start rounded-2xl p-4 bg-lightCard dark:bg-roast border border-black/5 dark:border-white/5 hover:border-amberGold/40 transition-all flex items-center gap-4">
+                    <div class="w-11 h-11 shrink-0 rounded-xl bg-amberGold/10 border border-amberGold/20 flex items-center justify-center text-xl">
+                        ✨
+                    </div>
+                    <div class="min-w-0">
+                        <h3 data-i18n="homeImproveTitle" class="text-base font-bold text-lightText dark:text-cream">تحسين قهوتي</h3>
+                        <p data-i18n="homeImproveDesc" class="text-xs text-lightMuted dark:text-latte mt-0.5 truncate">حامضة أو مرة؟ تشخيص وحلول معتمدة.</p>
+                    </div>
+                </button>
+
+                <!-- Quick Caffeine Status -->
+                <button onclick="navigate('caffeine')" class="group text-start rounded-2xl p-4 bg-lightCard dark:bg-roast border border-black/5 dark:border-white/5 hover:border-amberGold/40 transition-all flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-11 h-11 shrink-0 rounded-xl bg-amberGold/15 border border-amberGold/30 flex items-center justify-center text-xl">
+                            ⚡
+                        </div>
+                        <div class="min-w-0">
+                            <h3 data-i18n="homeCaffeineTitle" class="text-base font-bold text-lightText dark:text-cream">كافيين اليوم</h3>
+                            <p id="home-caffeine-summary" class="text-xs text-lightMuted dark:text-latte mt-0.5 tabular-nums">0 / 400 mg</p>
+                        </div>
+                    </div>
+                    <span id="home-caffeine-pct" class="tabular-nums text-xs font-bold px-2.5 py-1 rounded-lg bg-amberGold/15 text-copper dark:text-amberGold">0%</span>
+                </button>
+            </div>
+
+            <!-- Footer -->
+            <footer class="pt-6 pb-2 text-center space-y-1.5 border-t border-black/5 dark:border-white/5">
+                <p data-i18n="footerBy" class="text-xs text-lightMuted dark:text-latte font-medium">بواسطة عبدالله الخسافي</p>
+                <button onclick="copySnap()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/5 dark:bg-roast border border-black/5 dark:border-white/5 hover:border-amberGold/40 text-xs font-semibold text-copper dark:text-amberGold transition-colors">
+                    <span class="tabular-nums">Snap: x5sav</span>
+                    <span class="text-[11px] opacity-80">📋</span>
+                </button>
+            </footer>
+        </section>
+
+        <!-- ==================== 2. READY RECIPES VIEW ==================== -->
+        <section id="view-recipes" class="view-section space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h2 data-i18n="recipesTitle" class="text-xl font-extrabold text-lightText dark:text-cream">الوصفات الجاهزة</h2>
+                    <p data-i18n="recipesSub" class="text-xs text-lightMuted dark:text-latte">اختر وصفة للبدء مباشرة بالتحضير</p>
+                </div>
+                <button onclick="openRecipeModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amberGold to-copper text-espresso font-bold text-xs sm:text-sm shadow-sm hover:opacity-95 active:scale-95 transition-all">
+                    <span data-i18n="addRecipeBtn">+ إضافة وصفة</span>
+                </button>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button onclick="setRecipeFilter('all')" data-filter="all" class="recipe-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap"></button>
+                <button onclick="setRecipeFilter('hot')" data-filter="hot" class="recipe-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap"></button>
+                <button onclick="setRecipeFilter('cold')" data-filter="cold" class="recipe-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap"></button>
+                <button onclick="setRecipeFilter('custom')" data-filter="custom" class="recipe-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap"></button>
+            </div>
+
+            <!-- Recipes List -->
+            <div id="recipes-list" class="space-y-3"></div>
+        </section>
+
+        <!-- ==================== 3. BREW & TIMER VIEW ==================== -->
+        <section id="view-brew" class="view-section space-y-4">
+            <!-- Top Actions -->
+            <div class="flex items-center justify-between gap-2">
+                <button onclick="exitBrew()" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-roast border border-black/5 dark:border-white/5 text-xs font-bold hover:border-amberGold/40 transition-colors">
+                    <span id="brew-back-label">← رجوع</span>
+                </button>
+
+                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+                    <button id="brew-save-self-btn" onclick="openSaveSelfBrewModal()" class="hidden px-3 py-1.5 rounded-xl bg-gradient-to-r from-amberGold to-copper text-espresso text-xs font-bold shadow-sm">
+                        💾 <span data-i18n="saveAsRecipeBtn">حفظ التحضيرة كوصفة</span>
+                    </button>
+                    <button onclick="openShareModalCurrentBrew()" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-roast border border-amberGold/30 text-lightText dark:text-cream text-xs font-bold hover:border-amberGold transition-colors">
+                        📤 <span data-i18n="shareBtn">مشاركة</span>
+                    </button>
+                    <button onclick="toggleBrewEdit()" id="brew-edit-toggle-btn" class="px-3 py-1.5 rounded-xl bg-amberGold/15 border border-amberGold/30 text-copper dark:text-amberGold text-xs font-bold hover:bg-amberGold/25 transition-colors">
+                        ⚙️ <span data-i18n="editBtn">تعديل</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recipe Header Info -->
+            <div class="rounded-2xl p-4 bg-lightCard dark:bg-roast border border-black/5 dark:border-white/5">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 id="brew-title" class="text-lg sm:text-xl font-extrabold text-lightText dark:text-cream"></h2>
+                            <span id="brew-type-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-lg"></span>
+                        </div>
+                        <p id="brew-summary" class="text-xs text-lightMuted dark:text-latte mt-1"></p>
+                    </div>
+                    <button id="brew-delete-custom-btn" onclick="deleteCurrentCustomRecipe()" class="hidden text-xs px-2.5 py-1 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500/20">
+                        🗑️
+                    </button>
+                </div>
+
+                <!-- Summary Metrics -->
+                <div class="grid grid-cols-4 gap-2 mt-3.5 pt-3.5 border-t border-black/5 dark:border-white/5 text-center">
+                    <div class="rounded-xl p-2 bg-black/[0.03] dark:bg-espresso/60">
+                        <div data-i18n="metricCoffee" class="text-[10px] text-lightMuted dark:text-latte">البن</div>
+                        <div id="brew-metric-coffee" class="tabular-nums text-sm font-bold text-lightText dark:text-cream mt-0.5">20g</div>
+                    </div>
+                    <div class="rounded-xl p-2 bg-black/[0.03] dark:bg-espresso/60">
+                        <div id="brew-metric-water-label" class="text-[10px] text-lightMuted dark:text-latte">الماء</div>
+                        <div id="brew-metric-water" class="tabular-nums text-sm font-bold text-copper dark:text-amberGold mt-0.5">300ml</div>
+                    </div>
+                    <div class="rounded-xl p-2 bg-black/[0.03] dark:bg-espresso/60">
+                        <div data-i18n="metricTemp" class="text-[10px] text-lightMuted dark:text-latte">الحرارة</div>
+                        <div id="brew-metric-temp" class="tabular-nums text-sm font-bold text-lightText dark:text-cream mt-0.5">90°C</div>
+                    </div>
+                    <div class="rounded-xl p-2 bg-black/[0.03] dark:bg-espresso/60">
+                        <div data-i18n="metricTime" class="text-[10px] text-lightMuted dark:text-latte">الوقت</div>
+                        <div id="brew-metric-time" class="tabular-nums text-sm font-bold text-lightText dark:text-cream mt-0.5">2:45</div>
+                    </div>
+                </div>
+                <div id="brew-ice-banner" class="hidden mt-2.5 px-3 py-2 rounded-xl bg-sky-500/10 border border-sky-400/20 flex items-center justify-between text-xs">
+                    <span class="text-sky-600 dark:text-sky-300 font-semibold">🧊 <span data-i18n="iceInServer">الثلج في السيرفر</span></span>
+                    <span id="brew-ice-val" class="tabular-nums font-bold text-sky-600 dark:text-sky-300"></span>
+                </div>
+            </div>
+
+            <!-- Optional Edit Panel (Hidden by default) -->
+            <div id="brew-edit-panel" class="hidden rounded-2xl p-4 bg-lightCard dark:bg-roast border border-amberGold/30 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 data-i18n="editPanelTitle" class="text-sm font-bold text-copper dark:text-amberGold">تعديل مقادير الوصفة (جم / مل)</h3>
+                    <button onclick="resetBrewEdits()" data-i18n="resetDefaults" class="text-[11px] font-semibold text-lightMuted dark:text-latte hover:text-amberGold underline">استعادة الافتراضي</button>
+                </div>
+
+                <!-- Hot / Cold -->
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="updateBrewField('type', 'hot')" id="edit-type-hot" class="py-2 rounded-xl text-xs font-bold border transition-all">🔥 <span data-i18n="hot">حار</span></button>
+                    <button onclick="updateBrewField('type', 'cold')" id="edit-type-cold" class="py-2 rounded-xl text-xs font-bold border transition-all">🧊 <span data-i18n="cold">بارد</span></button>
+                </div>
+
+                <!-- Coffee (g) & Ratio -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label data-i18n="coffeeGrams" class="block text-xs text-lightMuted dark:text-latte mb-1">وزن البن (جم)</label>
+                        <input type="number" step="0.5" min="5" max="100" id="edit-coffee" oninput="updateBrewField('coffee', parseFloat(this.value))" class="w-full tabular-nums px-3 py-2 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-sm font-bold focus:outline-none focus:border-amberGold">
+                    </div>
+                    <div>
+                        <label data-i18n="ratioLabel" class="block text-xs text-lightMuted dark:text-latte mb-1">الريشيو (1 : X)</label>
+                        <input type="number" step="0.5" min="10" max="22" id="edit-ratio" oninput="updateBrewField('ratio', parseFloat(this.value))" class="w-full tabular-nums px-3 py-2 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-sm font-bold focus:outline-none focus:border-amberGold">
+                    </div>
+                </div>
+
+                <!-- Temperature -->
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <span data-i18n="waterTemp" class="text-lightMuted dark:text-latte">درجة حرارة الماء</span>
+                        <span id="edit-temp-val" class="tabular-nums font-bold text-copper dark:text-amberGold">90°C</span>
+                    </div>
+                    <input type="range" min="84" max="96" step="1" id="edit-temp" oninput="updateBrewField('temp', parseInt(this.value))" class="w-full">
+                </div>
+
+                <!-- Ice in Grams (Dependent % auto-updates) -->
+                <div id="edit-ice-wrap" class="hidden">
+                    <div class="flex justify-between text-xs mb-1">
+                        <span data-i18n="iceGrams" class="text-lightMuted dark:text-latte">وزن الثلج (جم)</span>
+                        <span id="edit-ice-pct" class="tabular-nums text-sky-500 font-bold">40%</span>
+                    </div>
+                    <input type="number" step="5" min="0" id="edit-ice" oninput="updateBrewField('iceGrams', parseFloat(this.value))" class="w-full tabular-nums px-3 py-2 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-sm font-bold focus:outline-none focus:border-amberGold">
+                </div>
+
+                <!-- Pours Editor (ml & seconds with dependent %) -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-xs">
+                        <span data-i18n="poursEditTitle" class="font-bold text-lightText dark:text-cream">تعديل الصبات (مل / ثانية)</span>
+                        <span id="edit-pours-total" class="tabular-nums text-copper dark:text-amberGold font-bold"></span>
+                    </div>
+                    <div id="edit-pours-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <!-- Live Timer Card -->
+            <div class="rounded-2xl p-5 bg-gradient-to-b from-lightCard to-lightBg dark:from-roast dark:to-espresso border border-amberGold/25 shadow-md text-center space-y-4">
+                <!-- Active Step Pill -->
+                <div class="flex items-center justify-between text-xs">
+                    <span id="timer-step-badge" class="px-2.5 py-1 rounded-lg bg-amberGold/15 text-copper dark:text-amberGold font-bold">جاهز للبدء</span>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleSound()" id="sound-toggle-btn" class="px-2 py-1 rounded-lg bg-black/5 dark:bg-white/5 text-xs" title="Sound">🔊</button>
+                        <button onclick="logCurrentBrewToCaffeine()" class="px-2.5 py-1 rounded-lg bg-amberGold/15 border border-amberGold/30 text-copper dark:text-amberGold font-bold hover:bg-amberGold/25 transition-colors">
+                            ⚡ <span data-i18n="logCaffeineShort">سجّل بالكافيين</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Big Timer & Target Weight -->
+                <div class="grid grid-cols-2 gap-3 items-center py-2">
+                    <div class="rounded-2xl p-3 bg-black/[0.03] dark:bg-roastLight/60 border border-black/5 dark:border-white/5">
+                        <div data-i18n="elapsedTime" class="text-[11px] text-lightMuted dark:text-latte">الوقت المنقضي</div>
+                        <div id="timer-display" class="tabular-nums text-4xl sm:text-5xl font-extrabold text-lightText dark:text-cream mt-1">0:00</div>
+                    </div>
+                    <div class="rounded-2xl p-3 bg-amberGold/10 border border-amberGold/25">
+                        <div id="timer-scale-label" class="text-[11px] text-copper dark:text-amberGold font-semibold">الميزان المطلوب</div>
+                        <div id="timer-target-weight" class="tabular-nums text-4xl sm:text-5xl font-extrabold text-copper dark:text-amberGold mt-1">0<span class="text-base font-bold ms-0.5">ml</span></div>
+                        <div id="timer-total-water-sub" class="hidden tabular-nums text-[11px] text-lightMuted dark:text-latte mt-0.5"></div>
+                    </div>
+                </div>
+
+                <!-- Active Step Instruction -->
+                <p id="timer-instruction" class="text-sm font-medium text-lightText dark:text-cream/90 min-h-[1.5rem]"></p>
+
+                <!-- Controls -->
+                <div class="flex items-center justify-center gap-2.5 pt-1">
+                    <button onclick="jumpStep(-1)" class="px-3.5 py-3 rounded-xl bg-black/5 dark:bg-roastLight border border-black/5 dark:border-white/5 text-xs font-bold hover:border-amberGold/40 active:scale-95 transition-all" data-i18n="prevPour">السابقة</button>
+
+                    <button onclick="toggleTimer()" id="timer-play-btn" class="flex-1 max-w-[180px] py-3.5 rounded-2xl bg-gradient-to-r from-amberGold to-copper text-espresso font-extrabold text-base shadow-lg shadow-amberGold/20 hover:opacity-95 active:scale-95 transition-all">
+                        ▶ <span data-i18n="startBtn">ابدأ</span>
+                    </button>
+
+                    <button onclick="resetTimer()" class="px-3.5 py-3 rounded-xl bg-black/5 dark:bg-roastLight border border-black/5 dark:border-white/5 text-xs font-bold hover:border-amberGold/40 active:scale-95 transition-all" data-i18n="resetBtn">إعادة</button>
+
+                    <button onclick="jumpStep(1)" class="px-3.5 py-3 rounded-xl bg-black/5 dark:bg-roastLight border border-black/5 dark:border-white/5 text-xs font-bold hover:border-amberGold/40 active:scale-95 transition-all" data-i18n="nextPour">التالية</button>
+                </div>
+                <p class="text-[10px] text-lightMuted dark:text-latte hidden sm:block">Space: تشغيل/إيقاف • R: إعادة</p>
+            </div>
+
+            <!-- Steps Timeline -->
+            <div class="space-y-2.5">
+                <h3 data-i18n="stepsTitle" class="text-sm font-bold text-lightText dark:text-cream px-1">خطوات التحضير</h3>
+                <div id="brew-steps-list" class="space-y-2"></div>
+            </div>
+
+            <!-- Rating & Personal Note -->
+            <div id="brew-rating-card" class="rounded-2xl p-4 bg-lightCard dark:bg-roast border border-black/5 dark:border-white/5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 data-i18n="ratingTitle" class="text-sm font-bold text-lightText dark:text-cream">تقييمك وملاحظاتك للوصفة</h3>
+                    <div id="brew-stars" class="flex items-center gap-1 text-xl"></div>
+                </div>
+                <textarea id="brew-note-input" rows="2" oninput="saveCurrentRecipeNote(this.value)" placeholder="اكتب ملاحظتك هنا (مثل: درجة الطحنة، نوع المحصول...)" class="w-full rounded-xl p-3 text-xs sm:text-sm bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 focus:outline-none focus:border-amberGold resize-none"></textarea>
+            </div>
+        </section>
+
+        <!-- ==================== 4. SELF BREW VIEW ==================== -->
+        <section id="view-selfbrew" class="view-section space-y-4">
+            <div>
+                <h2 class="text-xl font-extrabold text-lightText dark:text-cream flex items-center gap-2">
+                    <span>✍️</span> <span data-i18n="selfBrewTitle">التحضير الذاتي</span>
+                </h2>
+                <p data-i18n="selfBrewSub" class="text-xs text-lightMuted dark:text-latte mt-0.5">اختر مقاديرك وعدد الصبات حسب القوام الذي تفضله</p>
+            </div>
+
+            <div class="rounded-2xl p-4 sm:p-5 bg-lightCard dark:bg-roast border border-black/5 dark:border-white/5 space-y-5">
+                <!-- Hot / Cold -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="setSelfType('hot')" id="self-type-hot" class="py-2.5 rounded-xl text-sm font-bold border transition-all">🔥 <span data-i18n="hot">حار</span></button>
+                    <button onclick="setSelfType('cold')" id="self-type-cold" class="py-2.5 rounded-xl text-sm font-bold border transition-all">🧊 <span data-i18n="cold">بارد</span></button>
+                </div>
+
+                <!-- Coffee (g) & Ratio -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label data-i18n="coffeeGrams" class="block text-xs font-semibold text-lightMuted dark:text-latte mb-1.5">وزن البن (جم)</label>
+                        <input type="number" step="0.5" min="5" max="100" id="self-coffee" value="20" oninput="updateSelfBrew()" class="w-full tabular-nums px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-base font-bold focus:outline-none focus:border-amberGold">
+                    </div>
+                    <div>
+                        <label data-i18n="ratioLabel" class="block text-xs font-semibold text-lightMuted dark:text-latte mb-1.5">الريشيو (1 : X)</label>
+                        <input type="number" step="0.5" min="10" max="22" id="self-ratio" value="15" oninput="updateSelfBrew()" class="w-full tabular-nums px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-base font-bold focus:outline-none focus:border-amberGold">
+                    </div>
+                </div>
+
+                <!-- Temp Slider -->
+                <div>
+                    <div class="flex justify-between text-xs mb-1.5">
+                        <span data-i18n="waterTemp" class="font-semibold text-lightMuted dark:text-latte">درجة حرارة الماء</span>
+                        <span id="self-temp-val" class="tabular-nums font-bold text-copper dark:text-amberGold">90°C</span>
+                    </div>
+                    <input type="range" min="84" max="96" step="1" id="self-temp" value="90" oninput="updateSelfBrew()" class="w-full">
+                </div>
+
+                <!-- Ice Grams (Cold only) -->
+                <div id="self-ice-wrap" class="hidden">
+                    <div class="flex justify-between text-xs mb-1.5">
+                        <span data-i18n="iceGrams" class="font-semibold text-lightMuted dark:text-latte">وزن الثلج (جم)</span>
+                        <span id="self-ice-pct" class="tabular-nums font-bold text-sky-500">40%</span>
+                    </div>
+                    <input type="number" step="5" min="0" id="self-ice" value="120" oninput="updateSelfBrew()" class="w-full tabular-nums px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-base font-bold focus:outline-none focus:border-amberGold">
+                </div>
+
+                <!-- Number of Pours with Body Descriptions -->
+                <div class="space-y-2">
+                    <label data-i18n="poursCountLabel" class="block text-xs font-semibold text-lightMuted dark:text-latte">عدد الصبات والقوام</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button onclick="setSelfPoursCount(3)" id="self-pours-3" class="text-start p-3 rounded-xl border transition-all">
+                            <div class="font-bold text-sm" data-i18n="pours3Title">3 صبات</div>
+                            <div class="text-[11px] opacity-80 mt-0.5" data-i18n="pours3Desc">قوام ممتلئ وحلاوة واضحة</div>
+                        </button>
+                        <button onclick="setSelfPoursCount(4)" id="self-pours-4" class="text-start p-3 rounded-xl border transition-all">
+                            <div class="font-bold text-sm" data-i18n="pours4Title">4 صبات</div>
+                            <div class="text-[11px] opacity-80 mt-0.5" data-i18n="pours4Desc">قوام متوازن ونظيف</div>
+                        </button>
+                        <button onclick="setSelfPoursCount(5)" id="self-pours-5" class="text-start p-3 rounded-xl border transition-all">
+                            <div class="font-bold text-sm" data-i18n="pours5Title">5 صبات</div>
+                            <div class="text-[11px] opacity-80 mt-0.5" data-i18n="pours5Desc">قوام خفيف وعطري</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Summary Bar -->
+                <div class="rounded-xl p-3 bg-amberGold/10 border border-amberGold/25 flex items-center justify-around text-center">
+                    <div>
+                        <div data-i18n="totalLiquid" class="text-[10px] text-lightMuted dark:text-latte">الإجمالي</div>
+                        <div id="self-summary-total" class="tabular-nums text-sm font-extrabold text-copper dark:text-amberGold">300ml</div>
+                    </div>
+                    <div class="h-6 w-px bg-amberGold/20"></div>
+                    <div>
+                        <div data-i18n="hotWaterLabel" class="text-[10px] text-lightMuted dark:text-latte">الماء الساخن</div>
+                        <div id="self-summary-hot" class="tabular-nums text-sm font-extrabold text-lightText dark:text-cream">300ml</div>
+                    </div>
+                    <div class="h-6 w-px bg-amberGold/20"></div>
+                    <div>
+                        <div data-i18n="metricTime" class="text-[10px] text-lightMuted dark:text-latte">الوقت</div>
+                        <div id="self-summary-time" class="tabular-nums text-sm font-extrabold text-lightText dark:text-cream">2:40</div>
+                    </div>
+                </div>
+
+                <!-- Collapsible Optional Pours Customization -->
+                <details class="rounded-xl bg-black/[0.03] dark:bg-espresso/70 border border-black/5 dark:border-white/5">
+                    <summary class="px-3.5 py-3 text-xs font-bold text-copper dark:text-amberGold cursor-pointer select-none flex items-center justify-between">
+                        <span data-i18n="optionalPoursCustom">تخصيص كمية الصبات والوقت (اختياري)</span>
+                        <span class="text-[10px] opacity-75">▼</span>
+                    </summary>
+                    <div id="self-custom-pours-list" class="px-3.5 pb-3.5 space-y-2"></div>
+                </details>
+
+                <!-- Start Self Brew Button -->
+                <button onclick="startSelfBrew()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amberGold to-copper text-espresso font-extrabold text-base shadow-lg shadow-amberGold/20 hover:opacity-95 active:scale-[0.99] transition-all">
+                    ▶ <span data-i18n="startSelfBrewBtn">ابدأ التحضير الآن</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 5. CAFFEINE CALCULATOR VIEW ==================== -->
+        <section id="view-caffeine" class="view-section space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-extrabold text-lightText dark:text-cream flex items-center gap-2">
+                        <span>⚡</span> <span data-i18n="caffeineTitle">حاسبة الكافيين اليومية</span>
+                    </h2>
+                    <p data-i18n="caffeineSub" class="text-xs text-lightMuted dark:text-latte">تابع استهلاكك اليومي وحافظ على توازنك</p>
+                </div>
+                <button onclick="editCaffeineLimit()" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-roast border border-black/5 dark:border-white/5 text-xs font-bold hover:border-amberGold/40">
+                    ⚙️ <span data-i18n="dailyLimitBtn">الحد اليومي</span>
+                </button>
+            </div>
+
+            <!-- Circular Progress Card -->
+            <div class="rounded-2xl p-5 bg-lightCard dark:bg-roast border border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-center gap-5">
+                <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+                    <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" class="text-black/10 dark:text-white/10" stroke-width="10"/>
+                        <circle id="caffeine-ring" cx="60" cy="60" r="50" fill="none" stroke="#D8A35D" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="transition-all duration-500"/>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                        <span id="caffeine-total-mg" class="tabular-nums text-2xl font-extrabold text-lightText dark:text-cream">0</span>
+                        <span class="text-[10px] text-lightMuted dark:text-latte tabular-nums">/ <span id="caffeine-limit-mg">400</span> mg</span>
+                    </div>
+                </div>
+                <div class="flex-1 text-center sm:text-start space-y-2">
+                    <div id="caffeine-status-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500">ضمن الحد الآمن</div>
+                    <p id="caffeine-status-msg" class="text-xs sm:text-sm text-lightMuted dark:text-latte leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button onclick="setCaffeineCat('filter')" data-cafcat="filter" class="caf-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all"></button>
+                <button onclick="setCaffeineCat('espresso')" data-cafcat="espresso" class="caf-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all"></button>
+                <button onclick="setCaffeineCat('tea')" data-cafcat="tea" class="caf-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all"></button>
+                <button onclick="setCaffeineCat('energy')" data-cafcat="energy" class="caf-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all"></button>
+                <button onclick="setCaffeineCat('custom')" data-cafcat="custom" class="caf-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all"></button>
+            </div>
+
+            <!-- Smart V60 Calculator (shown in filter tab) -->
+            <div id="caffeine-v60-smart" class="rounded-2xl p-4 bg-amberGold/10 border border-amberGold/25 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div data-i18n="smartV60Title" class="text-xs font-bold text-copper dark:text-amberGold">حاسبة V60 الذكية بالجرام</div>
+                    <div data-i18n="smartV60Desc" class="text-[11px] text-lightMuted dark:text-latte">~8 ملغ كافيين لكل 1 جم بن أرابيكا</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="smart-v60-grams" value="20" min="5" max="60" class="w-16 tabular-nums px-2.5 py-1.5 rounded-xl bg-lightCard dark:bg-espresso border border-amberGold/30 text-sm font-bold text-center">
+                    <button onclick="addSmartV60Caffeine()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amberGold to-copper text-espresso text-xs font-bold">+ <span data-i18n="addBtn">إضافة</span></button>
+                </div>
+            </div>
+
+            <!-- Drinks Grid / Custom Form -->
+            <div id="caffeine-drinks-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+
+            <!-- Daily Log -->
+            <div class="rounded-2xl p-4 bg-lightCard dark:bg-roast border border-black/5 dark:border-white/5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 data-i18n="todayLogTitle" class="text-sm font-bold text-lightText dark:text-cream">سجل اليوم</h3>
+                    <button onclick="clearTodayCaffeine()" data-i18n="clearLogBtn" class="text-[11px] text-red-400 hover:underline">مسح السجل</button>
+                </div>
+                <div id="caffeine-log-list" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. IMPROVE MY COFFEE VIEW ==================== -->
+        <section id="view-improve" class="view-section space-y-4">
+            <div>
+                <h2 class="text-xl font-extrabold text-lightText dark:text-cream flex items-center gap-2">
+                    <span>✨</span> <span data-i18n="improveTitle">تحسين قهوتي</span>
+                </h2>
+                <p data-i18n="improveSub" class="text-xs text-lightMuted dark:text-latte">اختر الطعم غير المرغوب ودرجة التحميص للحصول على حلول عملية</p>
+            </div>
+
+            <!-- Roast Level -->
+            <div class="rounded-2xl p-4 bg-lightCard dark:bg-roast border border-black/5 dark:border-white/5 space-y-2.5">
+                <label data-i18n="roastLevelLabel" class="block text-xs font-bold text-lightMuted dark:text-latte">درجة التحميص</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="setRoastLevel('light')" id="roast-light" class="py-2 rounded-xl text-xs font-bold border transition-all" data-i18n="roastLight">فاتح</button>
+                    <button onclick="setRoastLevel('medium')" id="roast-medium" class="py-2 rounded-xl text-xs font-bold border transition-all" data-i18n="roastMedium">وسط</button>
+                    <button onclick="setRoastLevel('dark')" id="roast-dark" class="py-2 rounded-xl text-xs font-bold border transition-all" data-i18n="roastDark">غامق</button>
+                </div>
+            </div>
+
+            <!-- Taste Issues Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="improve-issues-grid"></div>
+
+            <!-- Recommendations Output -->
+            <div id="improve-result-card" class="rounded-2xl p-5 bg-lightCard dark:bg-roast border border-amberGold/25 space-y-4"></div>
+        </section>
+
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION BAR (5 ITEMS, CAFFEINE CENTERED) ==================== -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 backdrop-blur-xl bg-lightBg/90 dark:bg-espresso/95 border-t border-black/5 dark:border-white/5 pb-[var(--safe-bottom)]">
+        <div class="max-w-3xl mx-auto px-2 h-16 grid grid-cols-5 items-center">
+            <button onclick="navigate('home')" data-nav="home" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-lightMuted dark:text-latte transition-colors">
+                <span class="text-lg">🏠</span>
+                <span data-i18n="navHome" class="text-[10px] font-bold">الرئيسية</span>
+            </button>
+            <button onclick="navigate('recipes')" data-nav="recipes" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-lightMuted dark:text-latte transition-colors">
+                <span class="text-lg">☕</span>
+                <span data-i18n="navRecipes" class="text-[10px] font-bold">الوصفات</span>
+            </button>
+            <!-- Center Highlighted Caffeine Button -->
+            <button onclick="navigate('caffeine')" data-nav="caffeine" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 transition-all">
+                <span class="w-11 h-11 -mt-5 rounded-2xl bg-gradient-to-br from-amberGold to-copper text-espresso shadow-lg shadow-amberGold/30 flex items-center justify-center text-xl border-2 border-lightBg dark:border-espresso">⚡</span>
+                <span data-i18n="navCaffeine" class="text-[10px] font-extrabold text-copper dark:text-amberGold">الكافيين</span>
+            </button>
+            <button onclick="navigate('selfbrew')" data-nav="selfbrew" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-lightMuted dark:text-latte transition-colors">
+                <span class="text-lg">✍️</span>
+                <span data-i18n="navSelf" class="text-[10px] font-bold">تحضير ذاتي</span>
+            </button>
+            <button onclick="navigate('improve')" data-nav="improve" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-lightMuted dark:text-latte transition-colors">
+                <span class="text-lg">✨</span>
+                <span data-i18n="navImprove" class="text-[10px] font-bold">تحسين قهوتي</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== WELCOME MODAL (FIRST VISIT ONLY - NAME ONLY) ==================== -->
+    <div id="welcome-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
+        <div class="w-full max-w-sm rounded-3xl p-6 bg-lightCard dark:bg-roast border border-amberGold/30 shadow-2xl text-center space-y-5">
+            <div class="space-y-1">
+                <div class="brand-wordmark text-4xl font-bold" id="welcome-brand">خُرام</div>
+                <h2 id="welcome-title" class="text-lg font-extrabold text-lightText dark:text-cream pt-2">نوّرتنا! ☕</h2>
+                <p id="welcome-sub" class="text-xs sm:text-sm text-lightMuted dark:text-latte">زودنا باسمك الكريم لتخصيص تجربتك</p>
+            </div>
+            <div class="space-y-2 text-start">
+                <input type="text" id="welcome-name-input" maxlength="25" placeholder="اكتب اسمك هنا..." class="w-full px-4 py-3 rounded-2xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-center text-base font-bold focus:outline-none focus:border-amberGold">
+                <p id="welcome-error" class="hidden text-xs text-red-400 text-center font-semibold">لطفاً أدخل اسمك الكريم للمتابعة</p>
+            </div>
+            <button onclick="submitWelcomeName()" id="welcome-submit-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amberGold to-copper text-espresso font-extrabold text-base shadow-lg shadow-amberGold/25 hover:opacity-95 active:scale-[0.98] transition-all">
+                ابدأ التجربة
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== PROFILE & SETTINGS MODAL ==================== -->
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="w-full max-w-sm rounded-3xl p-5 bg-lightCard dark:bg-roast border border-black/10 dark:border-white/10 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 data-i18n="profileTitle" class="text-base font-extrabold text-lightText dark:text-cream">الملف الشخصي والإعدادات</h3>
+                <button onclick="closeProfileModal()" class="w-8 h-8 rounded-xl bg-black/5 dark:bg-white/5 flex items-center justify-center text-sm">✕</button>
+            </div>
+
+            <!-- Edit Name -->
+            <div>
+                <label data-i18n="profileNameLabel" class="block text-xs font-semibold text-lightMuted dark:text-latte mb-1.5">الاسم</label>
+                <input type="text" id="profile-name-input" maxlength="25" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-sm font-bold focus:outline-none focus:border-amberGold">
+            </div>
+
+            <!-- Language Switcher -->
+            <div>
+                <label data-i18n="profileLangLabel" class="block text-xs font-semibold text-lightMuted dark:text-latte mb-1.5">اللغة / Language</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="setLanguage('ar')" id="lang-btn-ar" class="py-2 rounded-xl text-xs font-bold border transition-all">العربية</button>
+                    <button onclick="setLanguage('en')" id="lang-btn-en" class="py-2 rounded-xl text-xs font-bold border transition-all">English</button>
+                </div>
+            </div>
+
+            <!-- Time Format Switcher -->
+            <div>
+                <label data-i18n="profileTimeLabel" class="block text-xs font-semibold text-lightMuted dark:text-latte mb-1.5">نظام التوقيت</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="setTimeFormat('12')" id="time-btn-12" class="py-2 rounded-xl text-xs font-bold border transition-all">12 ساعة</button>
+                    <button onclick="setTimeFormat('24')" id="time-btn-24" class="py-2 rounded-xl text-xs font-bold border transition-all">24 ساعة</button>
+                </div>
+            </div>
+
+            <button onclick="saveProfileSettings()" data-i18n="saveBtn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-amberGold to-copper text-espresso font-extrabold text-sm">حفظ التغييرات</button>
+        </div>
+    </div>
+
+    <!-- ==================== ADD / SAVE RECIPE MODAL ==================== -->
+    <div id="recipe-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="w-full max-w-md rounded-3xl p-5 bg-lightCard dark:bg-roast border border-black/10 dark:border-white/10 shadow-2xl space-y-3.5 my-auto">
+            <div class="flex items-center justify-between">
+                <h3 id="recipe-modal-title" class="text-base font-extrabold text-lightText dark:text-cream">إضافة وصفة جديدة</h3>
+                <button onclick="closeRecipeModal()" class="w-8 h-8 rounded-xl bg-black/5 dark:bg-white/5 flex items-center justify-center text-sm">✕</button>
+            </div>
+
+            <div class="space-y-3">
+                <input type="text" id="rm-name" placeholder="اسم الوصفة" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-sm font-bold focus:outline-none focus:border-amberGold">
+                <input type="text" id="rm-summary" placeholder="ملخص مختصر (مثل: متوازنة وحلوة للتحميص الوسط)" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-xs focus:outline-none focus:border-amberGold">
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label data-i18n="typeLabel" class="block text-[11px] text-lightMuted dark:text-latte mb-1">النوع</label>
+                        <select id="rm-type" class="w-full px-2.5 py-2 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-xs font-bold">
+                            <option value="hot">حار</option>
+                            <option value="cold">بارد</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label data-i18n="coffeeGrams" class="block text-[11px] text-lightMuted dark:text-latte mb-1">البن (جم)</label>
+                        <input type="number" step="0.5" id="rm-coffee" value="20" class="w-full tabular-nums px-2.5 py-2 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-xs font-bold">
+                    </div>
+                    <div>
+                        <label data-i18n="ratioLabel" class="block text-[11px] text-lightMuted dark:text-latte mb-1">الريشيو</label>
+                        <input type="number" step="0.5" id="rm-ratio" value="15" class="w-full tabular-nums px-2.5 py-2 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-xs font-bold">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label data-i18n="metricTemp" class="block text-[11px] text-lightMuted dark:text-latte mb-1">الحرارة (°C)</label>
+                        <input type="number" id="rm-temp" value="90" min="84" max="96" class="w-full tabular-nums px-2.5 py-2 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-xs font-bold">
+                    </div>
+                    <div>
+                        <label data-i18n="iceGrams" class="block text-[11px] text-lightMuted dark:text-latte mb-1">الثلج (جم - للبارد)</label>
+                        <input type="number" id="rm-ice" value="0" min="0" class="w-full tabular-nums px-2.5 py-2 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-xs font-bold">
+                    </div>
+                </div>
+
+                <textarea id="rm-note" rows="2" placeholder="ملاحظاتك (اختياري)" class="w-full px-3.5 py-2 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-xs focus:outline-none focus:border-amberGold resize-none"></textarea>
+            </div>
+
+            <button onclick="saveRecipeFromModal()" data-i18n="saveRecipeBtn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-amberGold to-copper text-espresso font-extrabold text-sm">حفظ الوصفة</button>
+        </div>
+    </div>
+
+    <!-- ==================== CAFFEINE LIMIT MODAL ==================== -->
+    <div id="limit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="w-full max-w-xs rounded-3xl p-5 bg-lightCard dark:bg-roast border border-black/10 dark:border-white/10 shadow-2xl space-y-4 text-center">
+            <h3 data-i18n="dailyLimitTitle" class="text-base font-extrabold text-lightText dark:text-cream">الحد اليومي للكافيين (ملغ)</h3>
+            <input type="number" id="limit-input" min="100" max="800" step="25" value="400" class="w-full tabular-nums px-4 py-3 rounded-2xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-center text-xl font-extrabold focus:outline-none focus:border-amberGold">
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="closeLimitModal()" data-i18n="cancelBtn" class="py-2.5 rounded-xl bg-black/5 dark:bg-white/5 text-xs font-bold">إلغاء</button>
+                <button onclick="saveCaffeineLimit()" data-i18n="saveBtn" class="py-2.5 rounded-xl bg-gradient-to-r from-amberGold to-copper text-espresso text-xs font-extrabold">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SHARE RECIPE MODAL (IMAGE & TEXT) ==================== -->
+    <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="w-full max-w-md rounded-3xl p-5 bg-lightCard dark:bg-roast border border-amberGold/30 shadow-2xl space-y-4 my-auto">
+            <div class="flex items-center justify-between">
+                <h3 data-i18n="shareModalTitle" class="text-base font-extrabold text-lightText dark:text-cream flex items-center gap-2">📤 مشاركة الوصفة</h3>
+                <button onclick="closeShareModal()" class="w-8 h-8 rounded-xl bg-black/5 dark:bg-white/5 flex items-center justify-center text-sm hover:bg-black/10 dark:hover:bg-white/10">✕</button>
+            </div>
+
+            <!-- High-Res Canvas (Hidden) + Preview Image -->
+            <div class="relative rounded-2xl overflow-hidden bg-espresso border border-amberGold/25 flex items-center justify-center min-h-[260px] max-h-[52vh]">
+                <canvas id="share-canvas" class="hidden"></canvas>
+                <div id="share-loading" class="text-xs font-bold text-amberGold py-12" data-i18n="generatingImg">جاري تجهيز بطاقة الوصفة...</div>
+                <img id="share-preview-img" alt="Khram Recipe Card" class="hidden w-full h-auto max-h-[52vh] object-contain">
+            </div>
+
+            <!-- Share Actions Grid -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="shareRecipeImage()" class="py-3 px-3 rounded-2xl bg-gradient-to-r from-amberGold to-copper text-espresso font-extrabold text-xs sm:text-sm shadow-md hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-1.5">
+                    <span>🖼️</span> <span data-i18n="shareImgBtn">مشاركة الصورة</span>
+                </button>
+                <button onclick="downloadRecipeImage()" class="py-3 px-3 rounded-2xl bg-amberGold/15 border border-amberGold/30 text-copper dark:text-amberGold font-bold text-xs sm:text-sm hover:bg-amberGold/25 active:scale-95 transition-all flex items-center justify-center gap-1.5">
+                    <span>⬇️</span> <span data-i18n="downloadImgBtn">حفظ الصورة (PNG)</span>
+                </button>
+                <button onclick="shareRecipeText()" class="py-2.5 px-3 rounded-2xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-lightText dark:text-cream font-bold text-xs sm:text-sm hover:border-amberGold/40 active:scale-95 transition-all flex items-center justify-center gap-1.5">
+                    <span>💬</span> <span data-i18n="shareTextBtn">مشاركة كنص</span>
+                </button>
+                <button onclick="copyRecipeText()" class="py-2.5 px-3 rounded-2xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-lightText dark:text-cream font-bold text-xs sm:text-sm hover:border-amberGold/40 active:scale-95 transition-all flex items-center justify-center gap-1.5">
+                    <span>📋</span> <span data-i18n="copyTextBtn">نسخ النص</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+        <div id="toast-msg" class="px-4 py-2.5 rounded-2xl bg-roast dark:bg-cream text-cream dark:text-espresso text-xs sm:text-sm font-bold shadow-xl border border-amberGold/30 whitespace-nowrap"></div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. TRANSLATIONS (Arabic & English — Brand strictly "خُرام" / "Khram")
+        // =====================================================================
+        const I18N = {
+            ar: {
+                brand: 'خُرام',
+                appSubtitle: 'رفيقك للقهوة المختصة',
+                homePrompt: 'اختر طريقة تحضيرك اليوم واستمتع بكوب متوازن.',
+                homeReadyTitle: 'وصفات جاهزة',
+                homeReadyDesc: 'وصفات عالمية ومعتمدة (حار وبارد) مع مؤقت حي وإمكانية حفظ وصفاتك.',
+                homeSelfTitle: 'تحضير ذاتي',
+                homeSelfDesc: 'صمّم كوبك بنفسك حسب القوام وعدد الصبات، واحفظه كوصفة خاصة بك.',
+                homeImproveTitle: 'تحسين قهوتي',
+                homeImproveDesc: 'حامضة أو مرة؟ تشخيص وحلول معتمدة.',
+                homeCaffeineTitle: 'كافيين اليوم',
+                footerBy: 'بواسطة عبدالله الخسافي',
+                recipesTitle: 'الوصفات الجاهزة',
+                recipesSub: 'اختر وصفة للبدء مباشرة بالتحضير',
+                addRecipeBtn: '+ إضافة وصفة',
+                filterAll: 'الكل',
+                filterHot: '🔥 حار',
+                filterCold: '🧊 بارد',
+                filterCustom: '⭐ وصفاتي',
+                featuredBadge: '✨ مميزة',
+                hot: 'حار',
+                cold: 'بارد',
+                editBtn: 'تعديل',
+                saveAsRecipeBtn: 'حفظ التحضيرة كوصفة',
+                metricCoffee: 'البن',
+                metricWater: 'الماء',
+                metricHotWater: 'الماء الساخن',
+                metricTemp: 'الحرارة',
+                metricTime: 'الوقت',
+                iceInServer: 'الثلج في السيرفر',
+                editPanelTitle: 'تعديل مقادير الوصفة (جم / مل)',
+                resetDefaults: 'استعادة الافتراضي',
+                coffeeGrams: 'وزن البن (جم)',
+                ratioLabel: 'الريشيو (1 : X)',
+                waterTemp: 'درجة حرارة الماء',
+                iceGrams: 'وزن الثلج (جم)',
+                poursEditTitle: 'تعديل الصبات (مل / ثانية)',
+                logCaffeineShort: 'سجّل بالكافيين',
+                elapsedTime: 'الوقت المنقضي',
+                targetScale: 'الميزان المطلوب',
+                totalWaterSub: 'إجمالي الماء:',
+                prevPour: 'السابقة',
+                nextPour: 'التالية',
+                startBtn: 'ابدأ',
+                pauseBtn: 'إيقاف',
+                resetBtn: 'إعادة',
+                stepsTitle: 'خطوات التحضير',
+                ratingTitle: 'تقييمك وملاحظاتك للوصفة',
+                selfBrewTitle: 'التحضير الذاتي',
+                selfBrewSub: 'اختر مقاديرك وعدد الصبات حسب القوام الذي تفضله',
+                poursCountLabel: 'عدد الصبات والقوام',
+                pours3Title: '3 صبات',
+                pours3Desc: 'قوام ممتلئ وحلاوة واضحة',
+                pours4Title: '4 صبات',
+                pours4Desc: 'قوام متوازن ونظيف',
+                pours5Title: '5 صبات',
+                pours5Desc: 'قوام خفيف وعطري',
+                totalLiquid: 'الإجمالي',
+                hotWaterLabel: 'الماء الساخن',
+                optionalPoursCustom: 'تخصيص كمية الصبات والوقت (اختياري)',
+                startSelfBrewBtn: 'ابدأ التحضير الآن',
+                caffeineTitle: 'حاسبة الكافيين اليومية',
+                caffeineSub: 'تابع استهلاكك اليومي وحافظ على توازنك',
+                dailyLimitBtn: 'الحد اليومي',
+                smartV60Title: 'حاسبة V60 الذكية بالجرام',
+                smartV60Desc: '~8 ملغ كافيين لكل 1 جم بن أرابيكا',
+                addBtn: 'إضافة',
+                todayLogTitle: 'سجل اليوم',
+                clearLogBtn: 'مسح السجل',
+                improveTitle: 'تحسين قهوتي',
+                improveSub: 'اختر الطعم غير المرغوب ودرجة التحميص للحصول على حلول عملية',
+                roastLevelLabel: 'درجة التحميص',
+                roastLight: 'فاتح',
+                roastMedium: 'وسط',
+                roastDark: 'غامق',
+                navHome: 'الرئيسية',
+                navRecipes: 'الوصفات',
+                navCaffeine: 'الكافيين',
+                navSelf: 'تحضير ذاتي',
+                navImprove: 'تحسين قهوتي',
+                profileTitle: 'الملف الشخصي والإعدادات',
+                profileNameLabel: 'الاسم',
+                profileLangLabel: 'اللغة / Language',
+                profileTimeLabel: 'نظام التوقيت',
+                saveBtn: 'حفظ',
+                cancelBtn: 'إلغاء',
+                typeLabel: 'النوع',
+                saveRecipeBtn: 'حفظ الوصفة',
+                dailyLimitTitle: 'الحد اليومي للكافيين (ملغ)',
+                backLabel: '← رجوع',
+                readyToBrew: 'جاهز للبدء',
+                brewComplete: 'اكتمل التحضير! استمتع بقهوتك ☕',
+                tareBadge: 'تصفير الميزان 0.0',
+                noCustomRecipes: 'لا توجد وصفات مضافة بعد. اضغط "+ إضافة وصفة" لإضافة وصفتك الأولى.',
+                emptyLog: 'لم تسجل أي مشروب اليوم بعد.',
+                catFilter: 'المقطرة والمختصة',
+                catEspresso: 'إسبريسو وحليب',
+                catTea: 'شاي وماتشا',
+                catEnergy: 'طاقة وغازيات',
+                catCustom: 'مخصص',
+                shareBtn: 'مشاركة',
+                shareModalTitle: 'مشاركة الوصفة',
+                shareImgBtn: 'مشاركة الصورة',
+                downloadImgBtn: 'حفظ الصورة (PNG)',
+                shareTextBtn: 'مشاركة كنص',
+                copyTextBtn: 'نسخ النص',
+                generatingImg: 'جاري تجهيز بطاقة الوصفة...',
+                copiedTextToast: 'تم نسخ نص الوصفة ✓',
+                savedImgToast: 'تم حفظ صورة الوصفة ✓'
+            },
+            en: {
+                brand: 'Khram',
+                appSubtitle: 'Specialty Coffee Companion',
+                homePrompt: 'Choose how you want to brew today and enjoy a balanced cup.',
+                homeReadyTitle: 'Ready Recipes',
+                homeReadyDesc: 'Trusted hot & cold recipes with a live timer and personal notes.',
+                homeSelfTitle: 'Self Brew',
+                homeSelfDesc: 'Design your own pour-over by body & pours, then save it as a recipe.',
+                homeImproveTitle: 'Improve My Coffee',
+                homeImproveDesc: 'Sour or bitter? Trusted diagnosis & practical fixes.',
+                homeCaffeineTitle: "Today's Caffeine",
+                footerBy: 'By Abdullah Al-Khasafi',
+                recipesTitle: 'Ready Recipes',
+                recipesSub: 'Tap any recipe to start brewing immediately',
+                addRecipeBtn: '+ Add Recipe',
+                filterAll: 'All',
+                filterHot: '🔥 Hot',
+                filterCold: '🧊 Cold',
+                filterCustom: '⭐ My Recipes',
+                featuredBadge: '✨ Featured',
+                hot: 'Hot',
+                cold: 'Cold',
+                editBtn: 'Edit',
+                saveAsRecipeBtn: 'Save as Recipe',
+                metricCoffee: 'Coffee',
+                metricWater: 'Water',
+                metricHotWater: 'Hot Water',
+                metricTemp: 'Temp',
+                metricTime: 'Time',
+                iceInServer: 'Ice in Server',
+                editPanelTitle: 'Edit Recipe (g / ml)',
+                resetDefaults: 'Reset Defaults',
+                coffeeGrams: 'Coffee (g)',
+                ratioLabel: 'Ratio (1 : X)',
+                waterTemp: 'Water Temp',
+                iceGrams: 'Ice (g)',
+                poursEditTitle: 'Edit Pours (ml / sec)',
+                logCaffeineShort: 'Log Caffeine',
+                elapsedTime: 'Elapsed Time',
+                targetScale: 'Target Scale',
+                totalWaterSub: 'Total water:',
+                prevPour: 'Prev',
+                nextPour: 'Next',
+                startBtn: 'Start',
+                pauseBtn: 'Pause',
+                resetBtn: 'Reset',
+                stepsTitle: 'Brewing Steps',
+                ratingTitle: 'Your Rating & Notes',
+                selfBrewTitle: 'Self Brew',
+                selfBrewSub: 'Pick your dose and number of pours based on desired body',
+                poursCountLabel: 'Number of Pours & Body',
+                pours3Title: '3 Pours',
+                pours3Desc: 'Full body & clear sweetness',
+                pours4Title: '4 Pours',
+                pours4Desc: 'Balanced & clean cup',
+                pours5Title: '5 Pours',
+                pours5Desc: 'Light & aromatic body',
+                totalLiquid: 'Total',
+                hotWaterLabel: 'Hot Water',
+                optionalPoursCustom: 'Customize Pours & Timing (Optional)',
+                startSelfBrewBtn: 'Start Brewing Now',
+                caffeineTitle: 'Daily Caffeine Calculator',
+                caffeineSub: 'Track your daily intake and stay balanced',
+                dailyLimitBtn: 'Daily Limit',
+                smartV60Title: 'Smart V60 Grams Calculator',
+                smartV60Desc: '~8mg caffeine per 1g Arabica coffee',
+                addBtn: 'Add',
+                todayLogTitle: "Today's Log",
+                clearLogBtn: 'Clear Log',
+                improveTitle: 'Improve My Coffee',
+                improveSub: 'Select the taste issue and roast level for practical guidance',
+                roastLevelLabel: 'Roast Level',
+                roastLight: 'Light',
+                roastMedium: 'Medium',
+                roastDark: 'Dark',
+                navHome: 'Home',
+                navRecipes: 'Recipes',
+                navCaffeine: 'Caffeine',
+                navSelf: 'Self Brew',
+                navImprove: 'Improve',
+                profileTitle: 'Profile & Settings',
+                profileNameLabel: 'Name',
+                profileLangLabel: 'Language / اللغة',
+                profileTimeLabel: 'Time Format',
+                saveBtn: 'Save',
+                cancelBtn: 'Cancel',
+                typeLabel: 'Type',
+                saveRecipeBtn: 'Save Recipe',
+                dailyLimitTitle: 'Daily Caffeine Limit (mg)',
+                backLabel: '← Back',
+                readyToBrew: 'Ready to brew',
+                brewComplete: 'Brew complete! Enjoy your cup ☕',
+                tareBadge: 'TARE SCALE 0.0',
+                noCustomRecipes: 'No custom recipes yet. Tap "+ Add Recipe" to create one.',
+                emptyLog: 'No drinks logged today yet.',
+                catFilter: 'Filter & Specialty',
+                catEspresso: 'Espresso & Milk',
+                catTea: 'Tea & Matcha',
+                catEnergy: 'Energy & Soda',
+                catCustom: 'Custom',
+                shareBtn: 'Share',
+                shareModalTitle: 'Share Recipe',
+                shareImgBtn: 'Share Image',
+                downloadImgBtn: 'Save Image (PNG)',
+                shareTextBtn: 'Share as Text',
+                copyTextBtn: 'Copy Text',
+                generatingImg: 'Generating recipe card...',
+                copiedTextToast: 'Recipe text copied ✓',
+                savedImgToast: 'Recipe image saved ✓'
+            }
+        };
+
+        // =====================================================================
+        // 2. BUILT-IN RECIPES (Ali Al-Diwani ALWAYS FIRST, NO "الياباني" WORD)
+        // =====================================================================
+        const BUILTIN_RECIPES = [
+            {
+                id: 'ali-aldiwani',
+                featured: true,
+                splitCoffee: true,
+                nameAr: 'وصفة أ. علي الديواني (مدرب SCA)',
+                nameEn: 'Ali Al-Diwani (SCA Trainer)',
+                summaryAr: 'لإبراز الإيحاءات بتقسيم البن وتصفير الميزان — حلاوة وصفاء عالٍ',
+                summaryEn: 'Highlights tasting notes via split-dose & scale tare — crisp clarity',
+                type: 'hot',
+                coffee: 20,
+                ratio: 15,
+                temp: 90,
+                iceGrams: 0,
+                pours: [
+                    { nameAr: 'الترطيب (نصف البن فقط)', nameEn: 'Bloom (Half Coffee Only)', amount: 20, duration: 30, isHalfCoffeeStart: true },
+                    { nameAr: 'الصبة الثانية', nameEn: 'Second Pour', amount: 80, duration: 45 },
+                    { nameAr: 'إضافة باقي البن + تصفير الميزان (0.0)', nameEn: 'Add Remaining Coffee + Tare (0.0)', amount: 0, duration: 10, isTare: true },
+                    { nameAr: 'الصبة الثالثة (بعد التصفير)', nameEn: 'Third Pour (After Tare)', amount: 100, duration: 40 },
+                    { nameAr: 'الصبة الرابعة والأخيرة', nameEn: 'Fourth & Final Pour', amount: 100, duration: 40 }
+                ]
+            },
+            {
+                id: 'classic-v60',
+                nameAr: 'الوصفة الكلاسيكية',
+                nameEn: 'Classic V60 Recipe',
+                summaryAr: 'متوازنة وسهلة التطبيق يومياً لمختلف المحاصيل',
+                summaryEn: 'Balanced, reliable daily brew suitable for most coffees',
+                type: 'hot',
+                coffee: 20,
+                ratio: 15,
+                temp: 91,
+                iceGrams: 0,
+                pours: [
+                    { nameAr: 'الترطيب (Bloom)', nameEn: 'Bloom', amount: 45, duration: 35 },
+                    { nameAr: 'الصبة الأولى', nameEn: 'First Pour', amount: 105, duration: 45 },
+                    { nameAr: 'الصبة الثانية', nameEn: 'Second Pour', amount: 80, duration: 40 },
+                    { nameAr: 'الصبة الأخيرة', nameEn: 'Final Pour', amount: 70, duration: 40 }
+                ]
+            },
+            {
+                id: 'tetsu-46',
+                nameAr: 'تيتسو كاسويا (4:6)',
+                nameEn: 'Tetsu Kasuya (4:6)',
+                summaryAr: '5 صبات متساوية للتحكم الدقيق في الحلاوة والقوام',
+                summaryEn: '5 equal pours for precise control over sweetness and strength',
+                type: 'hot',
+                coffee: 20,
+                ratio: 15,
+                temp: 90,
+                iceGrams: 0,
+                pours: [
+                    { nameAr: 'الصبة 1 (الحموضة/الحلاوة)', nameEn: 'Pour 1 (Balance)', amount: 50, duration: 45 },
+                    { nameAr: 'الصبة 2 (الحلاوة)', nameEn: 'Pour 2 (Sweetness)', amount: 70, duration: 45 },
+                    { nameAr: 'الصبة 3 (القوام)', nameEn: 'Pour 3 (Strength)', amount: 60, duration: 45 },
+                    { nameAr: 'الصبة 4 (القوام)', nameEn: 'Pour 4 (Strength)', amount: 60, duration: 45 },
+                    { nameAr: 'الصبة 5 (الأخيرة)', nameEn: 'Pour 5 (Final)', amount: 60, duration: 30 }
+                ]
+            },
+            {
+                id: 'james-hoffmann',
+                nameAr: 'جيمس هوفمان',
+                nameEn: 'James Hoffmann',
+                summaryAr: 'استخلاص عالٍ ونظيف مع تحريك خفيف للترطيب',
+                summaryEn: 'High-extraction, clean cup with gentle swirling',
+                type: 'hot',
+                coffee: 18,
+                ratio: 16.5,
+                temp: 93,
+                iceGrams: 0,
+                pours: [
+                    { nameAr: 'الترطيب مع تدوير خفيف', nameEn: 'Bloom + Gentle Swirl', amount: 40, duration: 45 },
+                    { nameAr: 'صب مستمر إلى 60%', nameEn: 'Continuous Pour to 60%', amount: 140, duration: 45 },
+                    { nameAr: 'صب بطيء حتى النهاية', nameEn: 'Slow Pour to Finish', amount: 117, duration: 60 }
+                ]
+            },
+            {
+                id: 'scott-rao',
+                nameAr: 'سكوت راو',
+                nameEn: 'Scott Rao',
+                summaryAr: 'قوام متجانس واستخلاص مستقر بصبتين بعد الترطيب',
+                summaryEn: 'Even extraction with two main pours after bloom',
+                type: 'hot',
+                coffee: 20,
+                ratio: 16,
+                temp: 92,
+                iceGrams: 0,
+                pours: [
+                    { nameAr: 'الترطيب (3× وزن البن)', nameEn: 'Bloom (3x Coffee)', amount: 60, duration: 45 },
+                    { nameAr: 'الصبة الرئيسية الأولى', nameEn: 'Main Pour 1', amount: 140, duration: 55 },
+                    { nameAr: 'الصبة الرئيسية الثانية', nameEn: 'Main Pour 2', amount: 120, duration: 65 }
+                ]
+            },
+            {
+                id: 'cold-v60',
+                nameAr: 'وصفة V60 البارد',
+                nameEn: 'Iced V60 Brew',
+                summaryAr: 'تقطير مباشر على الثلج لحفظ العطرية والانتعاش',
+                summaryEn: 'Direct brew over ice to lock in crisp aromatics and refreshment',
+                type: 'cold',
+                coffee: 20,
+                ratio: 15,
+                temp: 92,
+                iceGrams: 120,
+                pours: [
+                    { nameAr: 'الترطيب (Bloom)', nameEn: 'Bloom', amount: 40, duration: 35 },
+                    { nameAr: 'الصبة الأولى', nameEn: 'First Pour', amount: 70, duration: 40 },
+                    { nameAr: 'الصبة الثانية', nameEn: 'Second Pour', amount: 70, duration: 45 }
+                ]
+            }
+        ];
+
+        // =====================================================================
+        // 3. CAFFEINE DRINKS DATABASE
+        // =====================================================================
+        const CAFFEINE_DRINKS = {
+            filter: [
+                { id: 'v60-std', nameAr: 'V60 (20 جم)', nameEn: 'V60 (20g)', mg: 160, icon: '☕' },
+                { id: 'coffee-day', nameAr: 'قهوة اليوم', nameEn: 'Coffee of the Day', mg: 140, icon: '🥤' },
+                { id: 'cold-brew', nameAr: 'كولد برو', nameEn: 'Cold Brew', mg: 200, icon: '🧊' },
+                { id: 'chemex', nameAr: 'كيمكس', nameEn: 'Chemex', mg: 170, icon: '⏳' }
+            ],
+            espresso: [
+                { id: 'esp-single', nameAr: 'إسبريسو سنجل', nameEn: 'Single Espresso', mg: 65, icon: '☕' },
+                { id: 'esp-double', nameAr: 'إسبريسو دبل', nameEn: 'Double Espresso', mg: 130, icon: '⚡' },
+                { id: 'freddo-esp', nameAr: 'فريدو إسبريسو', nameEn: 'Freddo Espresso', mg: 130, icon: '🧊' },
+                { id: 'freddo-cap', nameAr: 'فريدو كابتشينو', nameEn: 'Freddo Cappuccino', mg: 130, icon: '🥛' },
+                { id: 'latte', nameAr: 'لاتيه', nameEn: 'Latte', mg: 125, icon: '🥛' },
+                { id: 'spanish-latte', nameAr: 'سبانيش لاتيه', nameEn: 'Spanish Latte', mg: 125, icon: '🍯' },
+                { id: 'flat-white', nameAr: 'فلات وايت', nameEn: 'Flat White', mg: 130, icon: '☕' },
+                { id: 'cortado', nameAr: 'كورتادو', nameEn: 'Cortado', mg: 125, icon: '🥃' },
+                { id: 'americano', nameAr: 'أمريكانو', nameEn: 'Americano', mg: 130, icon: '💧' }
+            ],
+            tea: [
+                { id: 'black-tea', nameAr: 'شاي أحمر', nameEn: 'Black Tea', mg: 45, icon: '🫖' },
+                { id: 'green-tea', nameAr: 'شاي أخضر', nameEn: 'Green Tea', mg: 30, icon: '🍵' },
+                { id: 'matcha', nameAr: 'ماتشا لاتيه', nameEn: 'Matcha Latte', mg: 70, icon: '🌿' },
+                { id: 'karak', nameAr: 'شاي كرك', nameEn: 'Karak Tea', mg: 50, icon: '☕' }
+            ],
+            energy: [
+                { id: 'redbull', nameAr: 'مشروب طاقة (250مل)', nameEn: 'Energy Drink (250ml)', mg: 80, icon: '🔋' },
+                { id: 'monster', nameAr: 'مشروب طاقة كبير', nameEn: 'Large Energy Drink', mg: 160, icon: '⚡' },
+                { id: 'cola', nameAr: 'كولا (330مل)', nameEn: 'Cola (330ml)', mg: 35, icon: '🥤' }
+            ]
+        };
+
+        // =====================================================================
+        // 4. IMPROVE MY COFFEE DATA (Trusted Sources)
+        // =====================================================================
+        const IMPROVE_DATA = {
+            sour: {
+                icon: '🍋',
+                labelAr: 'حامضة / لاذعة',
+                labelEn: 'Sour / Sharp',
+                causeAr: 'استخلاص ناقص (Under-extraction) — الماء لم يستخلص السكريات الكافية من البن.',
+                causeEn: 'Under-extraction — water did not extract enough sweetness from the coffee.',
+                tipsAr: [
+                    'الطحنة: نعّم الطحنة تدريجياً (درجة أو درجتين).',
+                    'الحرارة: ارفع حرارة الماء بمقدار 2°C (خصوصاً للتحميص الفاتح).',
+                    'الصبات: زد عدد الصبات أو أبطئ سرعة الصب لإطالة وقت التلامس.',
+                    'الريشيو: جرب زيادة الماء قليلاً (مثلاً من 1:15 إلى 1:16).'
+                ],
+                tipsEn: [
+                    'Grind: Go finer by 1–2 clicks to slow down drawdown.',
+                    'Temp: Increase water temperature by 2°C (especially for light roasts).',
+                    'Pours: Add an extra pour or pour slower to increase contact time.',
+                    'Ratio: Try slightly more water (e.g., 1:15 to 1:16).'
+                ],
+                sources: 'SCA Coffee Brewing Handbook • James Hoffmann • Barista Hustle'
+            },
+            bitter: {
+                icon: '🍫',
+                labelAr: 'مرة / قابضة',
+                labelEn: 'Bitter / Astringent',
+                causeAr: 'استخلاص زائد (Over-extraction) — تم استخلاص المركبات المرة والقابضة.',
+                causeEn: 'Over-extraction — bitter and astringent compounds were extracted.',
+                tipsAr: [
+                    'الطحنة: خشّن الطحنة تدريجياً لتسريع نزول القهوة.',
+                    'الحرارة: اخفض حرارة الماء بمقدار 2–3°C (مثلاً إلى 88°C للتحميص الوسط/الغامق).',
+                    'الصبات: قلل عدد الصبات وتجنب التحريك العنيف للقمع.',
+                    'الريشيو: قلل كمية الماء قليلاً (مثلاً إلى 1:14.5).'
+                ],
+                tipsEn: [
+                    'Grind: Go coarser to speed up drawdown.',
+                    'Temp: Lower water temp by 2–3°C (e.g., 88°C for medium/dark roasts).',
+                    'Pours: Use fewer pours and avoid aggressive swirling.',
+                    'Ratio: Use slightly less water (e.g., 1:14.5).'
+                ],
+                sources: 'Scott Rao • SCA • Barista Hustle'
+            },
+            weak: {
+                icon: '💧',
+                labelAr: 'خفيفة / مائية',
+                labelEn: 'Weak / Watery',
+                causeAr: 'تركيز منخفض أو قنوات في البن (Channeling).',
+                causeEn: 'Low brew strength or water bypassing the coffee bed (channeling).',
+                tipsAr: [
+                    'الريشيو: قلل الريشيو (مثلاً من 1:17 إلى 1:15) أو زد وزن البن.',
+                    'الطحنة: نعّم الطحنة قليلاً لزيادة المقاومة والقوام.',
+                    'الصب: صب ببطء وبحركة دائرية متساوية وتجنب الصب على جدار الفلتر.'
+                ],
+                tipsEn: [
+                    'Ratio: Tighten your ratio (e.g., 1:17 to 1:15) or increase dose.',
+                    'Grind: Go slightly finer to build body.',
+                    'Pour: Pour steadily in concentric circles, avoiding the paper walls.'
+                ],
+                sources: 'James Hoffmann • SCA'
+            },
+            strong: {
+                icon: '🪵',
+                labelAr: 'ثقيلة / مركّزة جداً',
+                labelEn: 'Too Strong / Heavy',
+                causeAr: 'نسبة بن عالية مقارنة بالماء أو صبات قليلة جداً.',
+                causeEn: 'High coffee-to-water ratio or very few pours.',
+                tipsAr: [
+                    'الريشيو: زد كمية الماء (مثلاً من 1:14 إلى 1:16).',
+                    'التخفيف: يمكنك إضافة 15–25 مل ماء ساخن مباشرة للكوب (Bypass).',
+                    'الصبات: قسّم الماء على 4–5 صبات للحصول على كوب أنظف.'
+                ],
+                tipsEn: [
+                    'Ratio: Increase water ratio (e.g., 1:14 to 1:16).',
+                    'Bypass: Add 15–25ml hot water directly to the server.',
+                    'Pours: Split into 4–5 pours for a cleaner cup.'
+                ],
+                sources: 'SCA • Scott Rao'
+            },
+            both: {
+                icon: '⚡',
+                labelAr: 'مرة وحامضة معاً',
+                labelEn: 'Both Bitter & Sour',
+                causeAr: 'استخلاص غير متجانس (Channeling) — جزء مستخلص بزيادة وجزء ناقص.',
+                causeEn: 'Uneven extraction (channeling) — some grounds over-extracted, others under.',
+                tipsAr: [
+                    'التسوية: هز القمع برفق قبل الترطيب لتسوية سطح البن.',
+                    'الترطيب: تأكد من تبلل كامل البن بدون كتل جافة.',
+                    'الطحنة: تأكد من تناسق الطحنة وعدم وجود ناعم زائد يسد الفلتر.'
+                ],
+                tipsEn: [
+                    'Bed prep: Gently level the coffee bed before blooming.',
+                    'Bloom: Ensure all grounds are evenly saturated with no dry pockets.',
+                    'Grind: Check grind uniformity and avoid excessive fines.'
+                ],
+                sources: 'Barista Hustle • Scott Rao'
+            },
+            flat: {
+                icon: '😶',
+                labelAr: 'مسطحة / بلا إيحاءات',
+                labelEn: 'Flat / Muted',
+                causeAr: 'جودة الماء، أو قدم التحميص، أو حرارة منخفضة جداً.',
+                causeEn: 'Water quality, stale beans, or brewing temperature too low.',
+                tipsAr: [
+                    'الماء: استخدم ماءً مفلترًا بمجموع أملاح (TDS) بين 70–120 ppm.',
+                    'الحرارة: ارفع الحرارة إلى 92–94°C للتحميص الفاتح.',
+                    'البن: تأكد أن البن مطحون طازجاً ومضى على تحميصه 7–45 يوماً.'
+                ],
+                tipsEn: [
+                    'Water: Use filtered water around 70–120 ppm TDS.',
+                    'Temp: Raise temperature to 92–94°C for light roasts.',
+                    'Freshness: Grind fresh right before brewing (7–45 days off roast).'
+                ],
+                sources: 'SCA Water Standards • James Hoffmann'
+            }
+        };
+
+        // =====================================================================
+        // 5. APP STATE
+        // =====================================================================
+        let state = {
+            userName: localStorage.getItem('khram_userName') || '',
+            lang: localStorage.getItem('khram_lang') || 'ar',
+            timeFormat: localStorage.getItem('khram_timeFormat') || '12',
+            theme: localStorage.getItem('khram_theme') || 'dark',
+            customRecipes: JSON.parse(localStorage.getItem('khram_customRecipes') || '[]'),
+            ratings: JSON.parse(localStorage.getItem('khram_ratings') || '{}'),
+            notes: JSON.parse(localStorage.getItem('khram_notes') || '{}'),
+            caffeineLimit: parseInt(localStorage.getItem('khram_cafLimit') || '400'),
+            caffeineLogs: JSON.parse(localStorage.getItem('khram_cafLogs') || '{}'),
+            recipeFilter: 'all',
+            cafCat: 'filter',
+            improveRoast: 'medium',
+            improveIssue: 'sour',
+            soundEnabled: true,
+            currentView: 'home'
+        };
+
+        // Active Brew Session State
+        let brew = {
+            sourceRecipeId: null,
+            isSelfBrew: false,
+            originalRecipe: null,
+            data: null,
+            elapsed: 0,
+            running: false,
+            intervalId: null,
+            lastStepIndex: -1,
+            wakeLock: null
+        };
+
+        // Self Brew Setup State
+        let selfSetup = {
+            type: 'hot',
+            coffee: 20,
+            ratio: 15,
+            temp: 90,
+            iceGrams: 120,
+            poursCount: 4,
+            customPours: []
+        };
+
+        // =====================================================================
+        // 6. INITIALIZATION
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            applyTheme();
+            applyLanguage();
+            startClock();
+            initSelfBrewPours();
+            renderRecipes();
+            renderCaffeine();
+            renderImprove();
+            updateHomeCaffeineCard();
+
+            // First visit check: show Welcome Modal (Name only, no skip)
+            if (!state.userName) {
+                openWelcomeModal();
+            } else {
+                setTimeout(() => {
+                    const msg = state.lang === 'ar'
+                        ? `يا هلا بك من جديد، ${state.userName} ☕`
+                        : `Welcome back, ${state.userName} ☕`;
+                    showToast(msg);
+                }, 400);
+            }
+
+            // Keyboard shortcuts for Brew Timer (Desktop)
+            document.addEventListener('keydown', (e) => {
+                if (state.currentView !== 'brew') return;
+                if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    toggleTimer();
+                } else if (e.key === 'r' || e.key === 'R') {
+                    e.preventDefault();
+                    resetTimer();
+                }
+            });
+        });
+
+        // =====================================================================
+        // 7. THEME, LANGUAGE, CLOCK & NAVIGATION
+        // =====================================================================
+        function applyTheme() {
+            const isDark = state.theme === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            document.getElementById('theme-toggle-btn').textContent = isDark ? '☀️' : '🌙';
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#120D0A' : '#FBF8F3');
+        }
+
+        function toggleTheme() {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('khram_theme', state.theme);
+            applyTheme();
+        }
+
+        function t(key) {
+            return (I18N[state.lang] && I18N[state.lang][key]) || key;
+        }
+
+        function applyLanguage() {
+            const isAr = state.lang === 'ar';
+            document.documentElement.lang = state.lang;
+            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+            document.title = isAr ? 'خُرام | Khram' : 'Khram | خُرام';
+
+            document.getElementById('header-brand').textContent = t('brand');
+            document.getElementById('welcome-brand').textContent = t('brand');
+            document.getElementById('home-subtitle').textContent = t('appSubtitle');
+            document.getElementById('home-prompt').textContent = t('homePrompt');
+            document.getElementById('brew-back-label').textContent = t('backLabel');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+            });
+
+            // Filter labels
+            document.querySelector('[data-filter="all"]').textContent = t('filterAll');
+            document.querySelector('[data-filter="hot"]').textContent = t('filterHot');
+            document.querySelector('[data-filter="cold"]').textContent = t('filterCold');
+            document.querySelector('[data-filter="custom"]').textContent = t('filterCustom');
+
+            // Caffeine categories
+            document.querySelector('[data-cafcat="filter"]').textContent = t('catFilter');
+            document.querySelector('[data-cafcat="espresso"]').textContent = t('catEspresso');
+            document.querySelector('[data-cafcat="tea"]').textContent = t('catTea');
+            document.querySelector('[data-cafcat="energy"]').textContent = t('catEnergy');
+            document.querySelector('[data-cafcat="custom"]').textContent = t('catCustom');
+
+            // Welcome modal strings
+            document.getElementById('welcome-title').textContent = isAr ? 'نوّرتنا! ☕' : 'Welcome to Khram! ☕';
+            document.getElementById('welcome-sub').textContent = isAr ? 'زودنا باسمك الكريم لتخصيص تجربتك' : 'Enter your name to personalize your experience';
+            document.getElementById('welcome-name-input').placeholder = isAr ? 'اكتب اسمك هنا...' : 'Your name...';
+            document.getElementById('welcome-submit-btn').textContent = isAr ? 'ابدأ التجربة' : 'Start Experience';
+
+            updateGreeting();
+            renderRecipes();
+            renderSelfBrewUI();
+            renderCaffeine();
+            renderImprove();
+            if (state.currentView === 'brew' && brew.data) renderBrewView();
+        }
+
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            const isAr = state.lang === 'ar';
+            let greet = '';
+            if (isAr) {
+                greet = (hour >= 4 && hour < 12) ? 'صباح الخير' : (hour < 17 ? 'طاب يومك' : 'مساء الخير');
+                document.getElementById('home-greeting').textContent = state.userName ? `${greet}، ${state.userName}` : `${greet} — خُرام`;
+            } else {
+                greet = (hour >= 4 && hour < 12) ? 'Good morning' : (hour < 17 ? 'Good afternoon' : 'Good evening');
+                document.getElementById('home-greeting').textContent = state.userName ? `${greet}, ${state.userName}` : `${greet} — Khram`;
+            }
+        }
+
+        function startClock() {
+            const update = () => {
+                const now = new Date();
+                let h = now.getHours();
+                const m = String(now.getMinutes()).padStart(2, '0');
+                const s = String(now.getSeconds()).padStart(2, '0');
+                let str = '';
+                if (state.timeFormat === '12') {
+                    const isPm = h >= 12;
+                    h = h % 12 || 12;
+                    const suffix = state.lang === 'ar' ? (isPm ? 'م' : 'ص') : (isPm ? 'PM' : 'AM');
+                    str = `${h}:${m}:${s} ${suffix}`;
+                } else {
+                    str = `${String(h).padStart(2, '0')}:${m}:${s}`;
+                }
+                document.getElementById('live-clock').textContent = str;
+            };
+            update();
+            setInterval(update, 1000);
+        }
+
+        function navigate(view) {
+            if (state.currentView === 'brew' && view !== 'brew' && brew.running) {
+                pauseTimer();
+            }
+            state.currentView = view;
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(`view-${view}`);
+            if (target) target.classList.add('active');
+
+            // Update bottom nav active state
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const nav = btn.getAttribute('data-nav');
+                if (nav === 'caffeine') return;
+                if (nav === view || (view === 'brew' && nav === 'recipes')) {
+                    btn.classList.add('text-copper', 'dark:text-amberGold');
+                    btn.classList.remove('text-lightMuted', 'dark:text-latte');
+                } else {
+                    btn.classList.remove('text-copper', 'dark:text-amberGold');
+                    btn.classList.add('text-lightMuted', 'dark:text-latte');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =====================================================================
+        // 8. WELCOME & PROFILE MODALS
+        // =====================================================================
+        function openWelcomeModal() {
+            const m = document.getElementById('welcome-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            setTimeout(() => document.getElementById('welcome-name-input').focus(), 100);
+        }
+
+        function submitWelcomeName() {
+            const input = document.getElementById('welcome-name-input');
+            const err = document.getElementById('welcome-error');
+            const val = input.value.trim();
+            if (!val) {
+                err.classList.remove('hidden');
+                input.focus();
+                return;
+            }
+            err.classList.add('hidden');
+            state.userName = val;
+            localStorage.setItem('khram_userName', val);
+            document.getElementById('welcome-modal').classList.add('hidden');
+            document.getElementById('welcome-modal').classList.remove('flex');
+            updateGreeting();
+            showToast(state.lang === 'ar' ? `يا هلا بك، ${val} ☕ نورت خُرام!` : `Welcome, ${val} ☕ Welcome to Khram!`);
+        }
+
+        function openProfileModal() {
+            document.getElementById('profile-name-input').value = state.userName;
+            updateProfileModalButtons();
+            const m = document.getElementById('profile-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeProfileModal() {
+            const m = document.getElementById('profile-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function updateProfileModalButtons() {
+            const activeCls = 'bg-amberGold/20 border-amberGold text-copper dark:text-amberGold';
+            const idleCls = 'bg-black/5 dark:bg-espresso border-black/10 dark:border-white/10 text-lightMuted dark:text-latte';
+
+            ['ar', 'en'].forEach(l => {
+                document.getElementById(`lang-btn-${l}`).className = `py-2 rounded-xl text-xs font-bold border transition-all ${state.lang === l ? activeCls : idleCls}`;
+            });
+            ['12', '24'].forEach(f => {
+                const btn = document.getElementById(`time-btn-${f}`);
+                btn.textContent = state.lang === 'ar' ? `${f} ساعة` : `${f}h`;
+                btn.className = `py-2 rounded-xl text-xs font-bold border transition-all ${state.timeFormat === f ? activeCls : idleCls}`;
+            });
+        }
+
+        function setLanguage(lang) {
+            state.lang = lang;
+            localStorage.setItem('khram_lang', lang);
+            applyLanguage();
+            updateProfileModalButtons();
+        }
+
+        function setTimeFormat(fmt) {
+            state.timeFormat = fmt;
+            localStorage.setItem('khram_timeFormat', fmt);
+            updateProfileModalButtons();
+        }
+
+        function saveProfileSettings() {
+            const val = document.getElementById('profile-name-input').value.trim();
+            if (val) {
+                state.userName = val;
+                localStorage.setItem('khram_userName', val);
+                updateGreeting();
+            }
+            closeProfileModal();
+            showToast(state.lang === 'ar' ? 'تم حفظ الإعدادات ✓' : 'Settings saved ✓');
+        }
+
+        // =====================================================================
+        // 9. RECIPES LIBRARY
+        // =====================================================================
+        function getAllRecipes() {
+            return [...BUILTIN_RECIPES, ...state.customRecipes];
+        }
+
+        function setRecipeFilter(filter) {
+            state.recipeFilter = filter;
+            renderRecipes();
+        }
+
+        function renderRecipes() {
+            const activeCls = 'bg-gradient-to-r from-amberGold to-copper text-espresso shadow-sm';
+            const idleCls = 'bg-black/5 dark:bg-roast text-lightMuted dark:text-latte border border-black/5 dark:border-white/5';
+            document.querySelectorAll('.recipe-filter-btn').forEach(btn => {
+                const f = btn.getAttribute('data-filter');
+                btn.className = `recipe-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${state.recipeFilter === f ? activeCls : idleCls}`;
+            });
+
+            const list = document.getElementById('recipes-list');
+            let recipes = getAllRecipes();
+            if (state.recipeFilter === 'hot') recipes = recipes.filter(r => r.type === 'hot');
+            else if (state.recipeFilter === 'cold') recipes = recipes.filter(r => r.type === 'cold');
+            else if (state.recipeFilter === 'custom') recipes = recipes.filter(r => r.isCustom);
+
+            if (!recipes.length) {
+                list.innerHTML = `<div class="rounded-2xl p-6 text-center text-xs text-lightMuted dark:text-latte bg-lightCard dark:bg-roast border border-black/5 dark:border-white/5">${t('noCustomRecipes')}</div>`;
+                return;
+            }
+
+            const isAr = state.lang === 'ar';
+            list.innerHTML = recipes.map(r => {
+                const name = isAr ? (r.nameAr || r.nameEn) : (r.nameEn || r.nameAr);
+                const summary = isAr ? (r.summaryAr || r.summaryEn || '') : (r.summaryEn || r.summaryAr || '');
+                const totalWater = Math.round(r.coffee * r.ratio);
+                const totalSec = r.pours.reduce((a, p) => a + p.duration, 0);
+                const rating = state.ratings[r.id] || 0;
+                const starsHtml = rating > 0 ? `<span class="text-amberGold text-xs">${'★'.repeat(rating)}</span>` : '';
+                const typeBadge = r.type === 'hot'
+                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-orange-500/15 text-orange-500">🔥 ${t('hot')}</span>`
+                    : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-sky-500/15 text-sky-400">🧊 ${t('cold')}</span>`;
+                const featuredBadge = r.featured
+                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amberGold/20 text-copper dark:text-amberGold border border-amberGold/30">${t('featuredBadge')}</span>`
+                    : '';
+
+                return `
+                <button onclick="openRecipeBrew('${r.id}')" class="w-full text-start rounded-2xl p-4 bg-lightCard dark:bg-roast border ${r.featured ? 'border-amberGold/40' : 'border-black/5 dark:border-white/5'} hover:border-amberGold/60 transition-all shadow-sm active:scale-[0.99]">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <h3 class="text-sm sm:text-base font-extrabold text-lightText dark:text-cream">${name}</h3>
+                                ${featuredBadge}
+                                ${typeBadge}
+                            </div>
+                            <p class="text-xs text-lightMuted dark:text-latte leading-relaxed">${summary}</p>
+                        </div>
+                        ${starsHtml}
+                    </div>
+                    <div class="flex items-center gap-3 mt-3 pt-2.5 border-t border-black/5 dark:border-white/5 text-[11px] text-lightMuted dark:text-latte tabular-nums font-semibold">
+                        <span>☕ ${r.coffee}g</span>
+                        <span>💧 ${totalWater}ml</span>
+                        <span>🌡️ ${r.temp}°C</span>
+                        <span>⏱️ ${formatSec(totalSec)}</span>
+                    </div>
+                </button>`;
+            }).join('');
+        }
+
+        // =====================================================================
+        // 10. BREW & LIVE TIMER ENGINE (WITH SPLIT-DOSE & TARE 0.0 SUPPORT)
+        // =====================================================================
+        function openRecipeBrew(recipeId) {
+            const rec = getAllRecipes().find(r => r.id === recipeId);
+            if (!rec) return;
+            brew.sourceRecipeId = rec.id;
+            brew.isSelfBrew = false;
+            brew.originalRecipe = JSON.parse(JSON.stringify(rec));
+            brew.data = JSON.parse(JSON.stringify(rec));
+            resetTimer();
+            document.getElementById('brew-edit-panel').classList.add('hidden');
+            renderBrewView();
+            navigate('brew');
+        }
+
+        function exitBrew() {
+            pauseTimer();
+            navigate(brew.isSelfBrew ? 'selfbrew' : 'recipes');
+        }
+
+        function toggleBrewEdit() {
+            document.getElementById('brew-edit-panel').classList.toggle('hidden');
+            renderBrewEditPanel();
+        }
+
+        function resetBrewEdits() {
+            if (!brew.originalRecipe) return;
+            brew.data = JSON.parse(JSON.stringify(brew.originalRecipe));
+            resetTimer();
+            renderBrewView();
+            renderBrewEditPanel();
+            showToast(state.lang === 'ar' ? 'تمت استعادة القيم الافتراضية' : 'Defaults restored');
+        }
+
+        function updateBrewField(field, value) {
+            if (isNaN(value) && field !== 'type') return;
+            const d = brew.data;
+            const oldHotWater = getHotWater(d);
+
+            if (field === 'type') {
+                d.type = value;
+                if (value === 'cold' && (!d.iceGrams || d.iceGrams <= 0)) {
+                    d.iceGrams = Math.round(d.coffee * d.ratio * 0.4);
+                } else if (value === 'hot') {
+                    d.iceGrams = 0;
+                }
+            } else {
+                d[field] = value;
+            }
+
+            // Rescale non-tare pours proportionally when coffee/ratio/ice/type changes
+            const newHotWater = Math.max(20, getHotWater(d));
+            if (oldHotWater > 0 && newHotWater !== oldHotWater) {
+                const factor = newHotWater / oldHotWater;
+                let runningSum = 0;
+                const waterPours = d.pours.filter(p => !p.isTare);
+                waterPours.forEach((p, idx) => {
+                    if (idx === waterPours.length - 1) {
+                        p.amount = Math.max(0, Math.round(newHotWater - runningSum));
+                    } else {
+                        p.amount = Math.round(p.amount * factor);
+                        runningSum += p.amount;
+                    }
+                });
+            }
+
+            renderBrewView();
+            renderBrewEditPanel();
+        }
+
+        function updateBrewPour(idx, field, val) {
+            if (isNaN(val) || val < 0) return;
+            brew.data.pours[idx][field] = val;
+            renderBrewView();
+            renderBrewEditPanel();
+        }
+
+        function getHotWater(d) {
+            const total = Math.round(d.coffee * d.ratio);
+            return d.type === 'cold' ? Math.max(0, total - (d.iceGrams || 0)) : total;
+        }
+
+        // Compute timeline with cumulative scale reading (resets to 0 on isTare step) and total water
+        function computeSteps(d) {
+            let start = 0;
+            let scaleCum = 0;
+            let totalWaterCum = 0;
+            let hasTared = false;
+            const halfCoffee = +(d.coffee / 2).toFixed(1);
+
+            return d.pours.map((p, idx) => {
+                const end = start + p.duration;
+                if (p.isTare) {
+                    scaleCum = 0;
+                    hasTared = true;
+                } else {
+                    scaleCum += p.amount;
+                    totalWaterCum += p.amount;
+                }
+                const step = {
+                    idx,
+                    ...p,
+                    start,
+                    end,
+                    scaleTarget: scaleCum,
+                    totalWater: totalWaterCum,
+                    afterTare: hasTared && !p.isTare,
+                    halfCoffee
+                };
+                start = end;
+                return step;
+            });
+        }
+
+        function renderBrewView() {
+            const d = brew.data;
+            const isAr = state.lang === 'ar';
+            const steps = computeSteps(d);
+            const totalSec = steps.length ? steps[steps.length - 1].end : 0;
+            const totalLiquid = Math.round(d.coffee * d.ratio);
+            const hotWater = getHotWater(d);
+
+            document.getElementById('brew-title').textContent = isAr ? (d.nameAr || d.nameEn) : (d.nameEn || d.nameAr);
+            document.getElementById('brew-summary').textContent = isAr ? (d.summaryAr || d.summaryEn || '') : (d.summaryEn || d.summaryAr || '');
+
+            const badge = document.getElementById('brew-type-badge');
+            if (d.type === 'hot') {
+                badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-lg bg-orange-500/15 text-orange-500';
+                badge.textContent = `🔥 ${t('hot')}`;
+            } else {
+                badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-lg bg-sky-500/15 text-sky-400';
+                badge.textContent = `🧊 ${t('cold')}`;
+            }
+
+            document.getElementById('brew-save-self-btn').classList.toggle('hidden', !brew.isSelfBrew);
+            document.getElementById('brew-delete-custom-btn').classList.toggle('hidden', !d.isCustom);
+            document.getElementById('brew-rating-card').classList.toggle('hidden', brew.isSelfBrew);
+
+            document.getElementById('brew-metric-coffee').textContent = `${d.coffee}g`;
+            document.getElementById('brew-metric-water-label').textContent = d.type === 'cold' ? t('metricHotWater') : t('metricWater');
+            document.getElementById('brew-metric-water').textContent = `${hotWater}ml`;
+            document.getElementById('brew-metric-temp').textContent = `${d.temp}°C`;
+            document.getElementById('brew-metric-time').textContent = formatSec(totalSec);
+
+            const iceBanner = document.getElementById('brew-ice-banner');
+            if (d.type === 'cold' && d.iceGrams > 0) {
+                const icePct = totalLiquid > 0 ? Math.round((d.iceGrams / totalLiquid) * 100) : 0;
+                iceBanner.classList.remove('hidden');
+                document.getElementById('brew-ice-val').textContent = `${d.iceGrams}g (${icePct}%)`;
+            } else {
+                iceBanner.classList.add('hidden');
+            }
+
+            // Render Steps List
+            const stepsEl = document.getElementById('brew-steps-list');
+            stepsEl.innerHTML = steps.map((s, i) => {
+                let title = isAr ? (s.nameAr || s.nameEn) : (s.nameEn || s.nameAr);
+                if (d.splitCoffee && s.isHalfCoffeeStart) {
+                    title = isAr ? `الترطيب (${s.halfCoffee} جم بن فقط)` : `Bloom (${s.halfCoffee}g coffee only)`;
+                } else if (d.splitCoffee && s.isTare) {
+                    title = isAr ? `إضافة ${s.halfCoffee} جم البن المتبقي + تصفير الميزان (0.0)` : `Add remaining ${s.halfCoffee}g coffee + Tare (0.0)`;
+                }
+
+                const tareStyle = s.isTare
+                    ? 'border-amberGold/60 bg-amberGold/10 dark:bg-amberGold/15'
+                    : 'border-black/5 dark:border-white/5 bg-lightCard dark:bg-roast';
+
+                const rightBadge = s.isTare
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-amberGold text-espresso text-[11px] font-extrabold">${t('tareBadge')}</span>`
+                    : `<div class="text-end tabular-nums">
+                        <div class="text-sm font-extrabold text-copper dark:text-amberGold">${s.scaleTarget}ml</div>
+                        <div class="text-[10px] text-lightMuted dark:text-latte">+${s.amount}ml${s.afterTare ? ` • ${isAr ? 'الإجمالي' : 'Total'} ${s.totalWater}ml` : ''}</div>
+                       </div>`;
+
+                return `
+                <div id="step-row-${i}" onclick="jumpToExactStep(${i})" class="cursor-pointer rounded-2xl p-3.5 border ${tareStyle} transition-all flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-7 h-7 shrink-0 rounded-xl bg-black/5 dark:bg-espresso flex items-center justify-center tabular-nums text-xs font-extrabold">${i + 1}</div>
+                        <div class="min-w-0">
+                            <div class="text-xs sm:text-sm font-bold text-lightText dark:text-cream">${title}</div>
+                            <div class="tabular-nums text-[11px] text-lightMuted dark:text-latte mt-0.5">${formatSec(s.start)} – ${formatSec(s.end)} (${s.duration}${isAr ? 'ث' : 's'})</div>
+                        </div>
+                    </div>
+                    ${rightBadge}
+                </div>`;
+            }).join('');
+
+            renderBrewRatingAndNote();
+            updateTimerUI();
+        }
+
+        function renderBrewEditPanel() {
+            const d = brew.data;
+            const totalLiquid = Math.round(d.coffee * d.ratio);
+            const hotWater = getHotWater(d);
+
+            const activeCls = 'bg-amberGold/20 border-amberGold text-copper dark:text-amberGold';
+            const idleCls = 'bg-black/5 dark:bg-espresso border-black/10 dark:border-white/10 text-lightMuted dark:text-latte';
+            document.getElementById('edit-type-hot').className = `py-2 rounded-xl text-xs font-bold border transition-all ${d.type === 'hot' ? activeCls : idleCls}`;
+            document.getElementById('edit-type-cold').className = `py-2 rounded-xl text-xs font-bold border transition-all ${d.type === 'cold' ? activeCls : idleCls}`;
+
+            document.getElementById('edit-coffee').value = d.coffee;
+            document.getElementById('edit-ratio').value = d.ratio;
+            document.getElementById('edit-temp').value = d.temp;
+            document.getElementById('edit-temp-val').textContent = `${d.temp}°C`;
+
+            const iceWrap = document.getElementById('edit-ice-wrap');
+            if (d.type === 'cold') {
+                iceWrap.classList.remove('hidden');
+                document.getElementById('edit-ice').value = d.iceGrams || 0;
+                const pct = totalLiquid > 0 ? Math.round(((d.iceGrams || 0) / totalLiquid) * 100) : 0;
+                document.getElementById('edit-ice-pct').textContent = `${pct}%`;
+            } else {
+                iceWrap.classList.add('hidden');
+            }
+
+            const poursSum = d.pours.reduce((a, p) => a + (p.isTare ? 0 : p.amount), 0);
+            document.getElementById('edit-pours-total').textContent = `${poursSum} / ${hotWater} ml`;
+
+            const list = document.getElementById('edit-pours-list');
+            list.innerHTML = d.pours.map((p, idx) => {
+                if (p.isTare) {
+                    return `<div class="px-3 py-2 rounded-xl bg-amberGold/10 border border-amberGold/30 text-xs font-bold text-copper dark:text-amberGold flex justify-between items-center">
+                        <span>${state.lang === 'ar' ? p.nameAr : p.nameEn}</span>
+                        <input type="number" min="5" value="${p.duration}" onchange="updateBrewPour(${idx}, 'duration', parseInt(this.value))" class="w-16 tabular-nums px-2 py-1 rounded-lg bg-lightCard dark:bg-espresso border border-amberGold/30 text-center text-xs">
+                    </div>`;
+                }
+                const pct = hotWater > 0 ? Math.round((p.amount / hotWater) * 100) : 0;
+                return `
+                <div onclick="openRecipeBrew('${r.id}')" class="cursor-pointer w-full text-start rounded-2xl p-4 bg-lightCard dark:bg-roast border ${r.featured ? 'border-amberGold/40' : 'border-black/5 dark:border-white/5'} hover:border-amberGold/60 transition-all shadow-sm active:scale-[0.99]">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="space-y-1 min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <h3 class="text-sm sm:text-base font-extrabold text-lightText dark:text-cream">${name}</h3>
+                                ${featuredBadge}
+                                ${typeBadge}
+                            </div>
+                            <p class="text-xs text-lightMuted dark:text-latte leading-relaxed">${summary}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${starsHtml}
+                            <button onclick="event.stopPropagation(); openShareModalById('${r.id}')" aria-label="Share Recipe" title="${t('shareBtn')}" class="w-8 h-8 rounded-xl bg-black/5 dark:bg-espresso border border-black/5 dark:border-white/10 hover:border-amberGold/50 flex items-center justify-center text-sm transition-colors">
+                                📤
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 mt-3 pt-2.5 border-t border-black/5 dark:border-white/5 text-[11px] text-lightMuted dark:text-latte tabular-nums font-semibold">
+                        <span>☕ ${r.coffee}g</span>
+                        <span>💧 ${totalWater}ml</span>
+                        <span>🌡️ ${r.temp}°C</span>
+                        <span>⏱️ ${formatSec(totalSec)}</span>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function updateTimerUI() {
+            if (!brew.data) return;
+            const steps = computeSteps(brew.data);
+            const totalSec = steps.length ? steps[steps.length - 1].end : 0;
+            const isAr = state.lang === 'ar';
+
+            document.getElementById('timer-display').textContent = formatSec(brew.elapsed);
+
+            let activeIdx = steps.findIndex(s => brew.elapsed >= s.start && brew.elapsed < s.end);
+            const isFinished = brew.elapsed >= totalSec && totalSec > 0;
+
+            // Highlight active step row
+            steps.forEach((_, i) => {
+                const row = document.getElementById(`step-row-${i}`);
+                if (!row) return;
+                if (i === activeIdx) {
+                    row.classList.add('ring-2', 'ring-amberGold', 'scale-[1.01]');
+                } else {
+                    row.classList.remove('ring-2', 'ring-amberGold', 'scale-[1.01]');
+                }
+            });
+
+            const badge = document.getElementById('timer-step-badge');
+            const targetEl = document.getElementById('timer-target-weight');
+            const totalSub = document.getElementById('timer-total-water-sub');
+            const instEl = document.getElementById('timer-instruction');
+
+            if (isFinished) {
+                badge.textContent = isAr ? 'مكتمل ✓' : 'Done ✓';
+                const last = steps[steps.length - 1];
+                targetEl.innerHTML = `${last.scaleTarget}<span class="text-base font-bold ms-0.5">ml</span>`;
+                if (last.afterTare) {
+                    totalSub.classList.remove('hidden');
+                    totalSub.textContent = `${t('totalWaterSub')} ${last.totalWater}ml`;
+                } else {
+                    totalSub.classList.add('hidden');
+                }
+                instEl.textContent = t('brewComplete');
+            } else if (activeIdx !== -1) {
+                const s = steps[activeIdx];
+                badge.textContent = `${isAr ? 'الخطوة' : 'Step'} ${activeIdx + 1} / ${steps.length}`;
+                if (s.isTare) {
+                    targetEl.innerHTML = `0.0<span class="text-base font-bold ms-0.5">g</span>`;
+                    totalSub.classList.remove('hidden');
+                    totalSub.textContent = `${t('totalWaterSub')} ${s.totalWater}ml`;
+                    instEl.textContent = brew.data.splitCoffee
+                        ? (isAr ? `أضف ${s.halfCoffee} جم البن المتبقي وصفّر الميزان (0.0)` : `Add remaining ${s.halfCoffee}g coffee & Tare (0.0)`)
+                        : (isAr ? s.nameAr : s.nameEn);
+                } else {
+                    targetEl.innerHTML = `${s.scaleTarget}<span class="text-base font-bold ms-0.5">ml</span>`;
+                    if (s.afterTare) {
+                        totalSub.classList.remove('hidden');
+                        totalSub.textContent = `${t('totalWaterSub')} ${s.totalWater}ml`;
+                    } else {
+                        totalSub.classList.add('hidden');
+                    }
+                    instEl.textContent = isAr ? s.nameAr : s.nameEn;
+                }
+
+                // Audio cue on step change
+                if (brew.running && brew.lastStepIndex !== -1 && brew.lastStepIndex !== activeIdx) {
+                    playChime(s.isTare ? 880 : 660);
+                }
+                brew.lastStepIndex = activeIdx;
+            } else {
+                badge.textContent = t('readyToBrew');
+                targetEl.innerHTML = `0<span class="text-base font-bold ms-0.5">ml</span>`;
+                totalSub.classList.add('hidden');
+                instEl.textContent = '';
+            }
+
+            const playBtn = document.getElementById('timer-play-btn');
+            playBtn.innerHTML = brew.running ? `⏸ <span>${t('pauseBtn')}</span>` : `▶ <span>${t('startBtn')}</span>`;
+        }
+
+        function toggleTimer() {
+            if (brew.running) pauseTimer();
+            else startTimer();
+        }
+
+        function startTimer() {
+            if (brew.running) return;
+            brew.running = true;
+            requestWakeLock();
+            playChime(520);
+            brew.intervalId = setInterval(() => {
+                const steps = computeSteps(brew.data);
+                const totalSec = steps.length ? steps[steps.length - 1].end : 0;
+                brew.elapsed++;
+                updateTimerUI();
+                if (brew.elapsed >= totalSec && totalSec > 0) {
+                    playChime(880);
+                    pauseTimer();
+                }
+            }, 1000);
+            updateTimerUI();
+        }
+
+        function pauseTimer() {
+            brew.running = false;
+            clearInterval(brew.intervalId);
+            releaseWakeLock();
+            updateTimerUI();
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            brew.elapsed = 0;
+            brew.lastStepIndex = -1;
+            updateTimerUI();
+        }
+
+        function jumpStep(delta) {
+            const steps = computeSteps(brew.data);
+            if (!steps.length) return;
+            let cur = steps.findIndex(s => brew.elapsed >= s.start && brew.elapsed < s.end);
+            if (cur === -1) cur = delta > 0 ? 0 : steps.length - 1;
+            else cur = Math.max(0, Math.min(steps.length - 1, cur + delta));
+            brew.elapsed = steps[cur].start;
+            brew.lastStepIndex = cur;
+            updateTimerUI();
+        }
+
+        function jumpToExactStep(idx) {
+            const steps = computeSteps(brew.data);
+            if (!steps[idx]) return;
+            brew.elapsed = steps[idx].start;
+            brew.lastStepIndex = idx;
+            updateTimerUI();
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('sound-toggle-btn').textContent = state.soundEnabled ? '🔊' : '🔇';
+        }
+
+        function playChime(freq = 660) {
+            if (!state.soundEnabled) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.35);
+            } catch (e) {}
+        }
+
+        async function requestWakeLock() {
+            try {
+                if ('wakeLock' in navigator) {
+                    brew.wakeLock = await navigator.wakeLock.request('screen');
+                }
+            } catch (e) {}
+        }
+
+        function releaseWakeLock() {
+            try {
+                if (brew.wakeLock) {
+                    brew.wakeLock.release();
+                    brew.wakeLock = null;
+                }
+            } catch (e) {}
+        }
+
+        // Rating & Notes
+        function renderBrewRatingAndNote() {
+            if (!brew.sourceRecipeId) return;
+            const r = state.ratings[brew.sourceRecipeId] || 0;
+            const starsEl = document.getElementById('brew-stars');
+            starsEl.innerHTML = [1, 2, 3, 4, 5].map(n =>
+                `<button onclick="setRecipeRating(${n})" class="${n <= r ? 'text-amberGold' : 'text-black/15 dark:text-white/15'} hover:scale-110 transition-transform">★</button>`
+            ).join('');
+            document.getElementById('brew-note-input').value = state.notes[brew.sourceRecipeId] || '';
+        }
+
+        function setRecipeRating(stars) {
+            if (!brew.sourceRecipeId) return;
+            state.ratings[brew.sourceRecipeId] = stars;
+            localStorage.setItem('khram_ratings', JSON.stringify(state.ratings));
+            renderBrewRatingAndNote();
+            renderRecipes();
+        }
+
+        function saveCurrentRecipeNote(val) {
+            if (!brew.sourceRecipeId) return;
+            state.notes[brew.sourceRecipeId] = val;
+            localStorage.setItem('khram_notes', JSON.stringify(state.notes));
+        }
+
+        function deleteCurrentCustomRecipe() {
+            if (!brew.data || !brew.data.isCustom) return;
+            state.customRecipes = state.customRecipes.filter(r => r.id !== brew.data.id);
+            localStorage.setItem('khram_customRecipes', JSON.stringify(state.customRecipes));
+            renderRecipes();
+            navigate('recipes');
+            showToast(state.lang === 'ar' ? 'تم حذف الوصفة' : 'Recipe deleted');
+        }
+
+        function logCurrentBrewToCaffeine() {
+            if (!brew.data) return;
+            const mg = Math.round(brew.data.coffee * 8);
+            const name = state.lang === 'ar'
+                ? `V60 (${brew.data.coffee} جم)`
+                : `V60 (${brew.data.coffee}g)`;
+            addCaffeineEntry(name, mg);
+        }
+
+        // =====================================================================
+        // 11. SELF BREW (تحضير ذاتي ✍️)
+        // =====================================================================
+        function setSelfType(type) {
+            selfSetup.type = type;
+            if (type === 'cold' && !selfSetup.iceGrams) {
+                selfSetup.iceGrams = Math.round(selfSetup.coffee * selfSetup.ratio * 0.4);
+                document.getElementById('self-ice').value = selfSetup.iceGrams;
+            }
+            updateSelfBrew();
+        }
+
+        function setSelfPoursCount(count) {
+            selfSetup.poursCount = count;
+            initSelfBrewPours();
+            renderSelfBrewUI();
+        }
+
+        function initSelfBrewPours() {
+            const total = Math.round(selfSetup.coffee * selfSetup.ratio);
+            const hot = selfSetup.type === 'cold' ? Math.max(40, total - selfSetup.iceGrams) : total;
+            const bloom = Math.round(selfSetup.coffee * 2.5);
+            const rem = Math.max(0, hot - bloom);
+            const otherCount = selfSetup.poursCount - 1;
+            const perPour = Math.round(rem / otherCount);
+
+            const pours = [{ nameAr: 'الترطيب (Bloom)', nameEn: 'Bloom', amount: bloom, duration: 35 }];
+            let used = bloom;
+            for (let i = 1; i <= otherCount; i++) {
+                const amt = i === otherCount ? Math.max(0, hot - used) : perPour;
+                used += amt;
+                pours.push({
+                    nameAr: `الصبة ${i + 1}`,
+                    nameEn: `Pour ${i + 1}`,
+                    amount: amt,
+                    duration: 40
+                });
+            }
+            selfSetup.customPours = pours;
+        }
+
+        function updateSelfBrew() {
+            selfSetup.coffee = parseFloat(document.getElementById('self-coffee').value) || 20;
+            selfSetup.ratio = parseFloat(document.getElementById('self-ratio').value) || 15;
+            selfSetup.temp = parseInt(document.getElementById('self-temp').value) || 90;
+            selfSetup.iceGrams = parseFloat(document.getElementById('self-ice').value) || 0;
+            initSelfBrewPours();
+            renderSelfBrewUI();
+        }
+
+        function updateSelfCustomPour(idx, field, val) {
+            if (isNaN(val) || val < 0) return;
+            selfSetup.customPours[idx][field] = val;
+            renderSelfBrewUI();
+        }
+
+        function renderSelfBrewUI() {
+            const activeCls = 'bg-amberGold/20 border-amberGold text-copper dark:text-amberGold';
+            const idleCls = 'bg-black/5 dark:bg-espresso border-black/10 dark:border-white/10 text-lightMuted dark:text-latte';
+
+            document.getElementById('self-type-hot').className = `py-2.5 rounded-xl text-sm font-bold border transition-all ${selfSetup.type === 'hot' ? activeCls : idleCls}`;
+            document.getElementById('self-type-cold').className = `py-2.5 rounded-xl text-sm font-bold border transition-all ${selfSetup.type === 'cold' ? activeCls : idleCls}`;
+
+            [3, 4, 5].forEach(n => {
+                document.getElementById(`self-pours-${n}`).className = `text-start p-3 rounded-xl border transition-all ${selfSetup.poursCount === n ? activeCls : idleCls}`;
+            });
+
+            document.getElementById('self-temp-val').textContent = `${selfSetup.temp}°C`;
+
+            const total = Math.round(selfSetup.coffee * selfSetup.ratio);
+            const hot = selfSetup.type === 'cold' ? Math.max(0, total - selfSetup.iceGrams) : total;
+            const totalSec = selfSetup.customPours.reduce((a, p) => a + p.duration, 0);
+
+            const iceWrap = document.getElementById('self-ice-wrap');
+            if (selfSetup.type === 'cold') {
+                iceWrap.classList.remove('hidden');
+                const pct = total > 0 ? Math.round((selfSetup.iceGrams / total) * 100) : 0;
+                document.getElementById('self-ice-pct').textContent = `${pct}%`;
+            } else {
+                iceWrap.classList.add('hidden');
+            }
+
+            document.getElementById('self-summary-total').textContent = `${total}ml`;
+            document.getElementById('self-summary-hot').textContent = `${hot}ml`;
+            document.getElementById('self-summary-time').textContent = formatSec(totalSec);
+
+            const list = document.getElementById('self-custom-pours-list');
+            list.innerHTML = selfSetup.customPours.map((p, idx) => {
+                const pct = hotWater > 0 ? Math.round((p.amount / hotWater) * 100) : 0;
+                return `
+                <div class="grid grid-cols-12 gap-2 items-center">
+                    <span class="col-span-4 text-xs font-semibold truncate">${state.lang === 'ar' ? (p.nameAr || p.nameEn) : (p.nameEn || p.nameAr)}</span>
+                    <div class="col-span-4 flex items-center gap-1">
+                        <input type="number" min="0" value="${p.amount}" onchange="updateBrewPour(${idx}, 'amount', parseInt(this.value))" class="w-full tabular-nums px-2 py-1 rounded-lg bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-xs font-bold text-center">
+                        <span class="text-[10px] text-lightMuted dark:text-latte tabular-nums">${pct}%</span>
+                    </div>
+                    <div class="col-span-4 flex items-center gap-1">
+                        <input type="number" min="5" value="${p.duration}" onchange="updateBrewPour(${idx}, 'duration', parseInt(this.value))" class="w-full tabular-nums px-2 py-1 rounded-lg bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-xs font-bold text-center">
+                        <span class="text-[10px] text-lightMuted dark:text-latte">${state.lang === 'ar' ? 'ث' : 's'}</span>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function startSelfBrew() {
+            const bodyDescAr = selfSetup.poursCount === 3 ? 'قوام ممتلئ وحلاوة واضحة' : (selfSetup.poursCount === 4 ? 'قوام متوازن ونظيف' : 'قوام خفيف وعطري');
+            const bodyDescEn = selfSetup.poursCount === 3 ? 'Full body & clear sweetness' : (selfSetup.poursCount === 4 ? 'Balanced & clean cup' : 'Light & aromatic body');
+
+            const rec = {
+                id: 'self-temp',
+                nameAr: 'تحضيري الذاتي',
+                nameEn: 'My Self Brew',
+                summaryAr: `${selfSetup.poursCount} صبات — ${bodyDescAr}`,
+                summaryEn: `${selfSetup.poursCount} pours — ${bodyDescEn}`,
+                type: selfSetup.type,
+                coffee: selfSetup.coffee,
+                ratio: selfSetup.ratio,
+                temp: selfSetup.temp,
+                iceGrams: selfSetup.type === 'cold' ? selfSetup.iceGrams : 0,
+                pours: JSON.parse(JSON.stringify(selfSetup.customPours))
+            };
+            brew.sourceRecipeId = null;
+            brew.isSelfBrew = true;
+            brew.originalRecipe = JSON.parse(JSON.stringify(rec));
+            brew.data = JSON.parse(JSON.stringify(rec));
+            resetTimer();
+            document.getElementById('brew-edit-panel').classList.add('hidden');
+            renderBrewView();
+            navigate('brew');
+        }
+
+        // =====================================================================
+        // 12. ADD / SAVE RECIPE MODAL
+        // =====================================================================
+        let savingFromSelfBrew = false;
+
+        function openRecipeModal() {
+            savingFromSelfBrew = false;
+            document.getElementById('recipe-modal-title').textContent = state.lang === 'ar' ? 'إضافة وصفة جديدة' : 'Add New Recipe';
+            document.getElementById('rm-name').value = '';
+            document.getElementById('rm-summary').value = '';
+            document.getElementById('rm-type').value = 'hot';
+            document.getElementById('rm-coffee').value = 20;
+            document.getElementById('rm-ratio').value = 15;
+            document.getElementById('rm-temp').value = 90;
+            document.getElementById('rm-ice').value = 0;
+            document.getElementById('rm-note').value = '';
+            const m = document.getElementById('recipe-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function openSaveSelfBrewModal() {
+            savingFromSelfBrew = true;
+            const d = brew.data;
+            document.getElementById('recipe-modal-title').textContent = state.lang === 'ar' ? 'حفظ التحضيرة كوصفة' : 'Save Brew as Recipe';
+            document.getElementById('rm-name').value = '';
+            document.getElementById('rm-summary').value = state.lang === 'ar' ? d.summaryAr : d.summaryEn;
+            document.getElementById('rm-type').value = d.type;
+            document.getElementById('rm-coffee').value = d.coffee;
+            document.getElementById('rm-ratio').value = d.ratio;
+            document.getElementById('rm-temp').value = d.temp;
+            document.getElementById('rm-ice').value = d.iceGrams || 0;
+            document.getElementById('rm-note').value = '';
+            const m = document.getElementById('recipe-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeRecipeModal() {
+            const m = document.getElementById('recipe-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function saveRecipeFromModal() {
+            const name = document.getElementById('rm-name').value.trim();
+            if (!name) {
+                showToast(state.lang === 'ar' ? 'يرجى إدخال اسم الوصفة' : 'Please enter a recipe name');
+                return;
+            }
+            const summary = document.getElementById('rm-summary').value.trim();
+            const type = document.getElementById('rm-type').value;
+            const coffee = parseFloat(document.getElementById('rm-coffee').value) || 20;
+            const ratio = parseFloat(document.getElementById('rm-ratio').value) || 15;
+            const temp = parseInt(document.getElementById('rm-temp').value) || 90;
+            const iceGrams = type === 'cold' ? (parseFloat(document.getElementById('rm-ice').value) || 0) : 0;
+            const note = document.getElementById('rm-note').value.trim();
+
+            const total = Math.round(coffee * ratio);
+            const hot = type === 'cold' ? Math.max(40, total - iceGrams) : total;
+            const pours = savingFromSelfBrew && brew.data
+                ? JSON.parse(JSON.stringify(brew.data.pours))
+                : [
+                    { nameAr: 'الترطيب (Bloom)', nameEn: 'Bloom', amount: Math.round(hot * 0.2), duration: 35 },
+                    { nameAr: 'الصبة الثانية', nameEn: 'Pour 2', amount: Math.round(hot * 0.4), duration: 45 },
+                    { nameAr: 'الصبة الأخيرة', nameEn: 'Final Pour', amount: Math.max(0, hot - Math.round(hot * 0.6)), duration: 45 }
+                ];
+
+            const id = 'custom-' + Date.now();
+            const newRec = {
+                id,
+                isCustom: true,
+                nameAr: name,
+                nameEn: name,
+                summaryAr: summary || (type === 'hot' ? 'وصفة خاصة حارة' : 'وصفة خاصة باردة'),
+                summaryEn: summary || (type === 'hot' ? 'Custom hot recipe' : 'Custom cold recipe'),
+                type,
+                coffee,
+                ratio,
+                temp,
+                iceGrams,
+                pours
+            };
+
+            state.customRecipes.unshift(newRec);
+            localStorage.setItem('khram_customRecipes', JSON.stringify(state.customRecipes));
+            if (note) {
+                state.notes[id] = note;
+                localStorage.setItem('khram_notes', JSON.stringify(state.notes));
+            }
+
+            closeRecipeModal();
+            renderRecipes();
+            showToast(state.lang === 'ar' ? 'تم حفظ الوصفة في مكتبتك ✓' : 'Recipe saved ✓');
+        }
+
+        // =====================================================================
+        // 13. CAFFEINE CALCULATOR (حاسبة الكافيين ⚡)
+        // =====================================================================
+        function getTodayKey() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function getTodayLogs() {
+            return state.caffeineLogs[getTodayKey()] || [];
+        }
+
+        function setCaffeineCat(cat) {
+            state.cafCat = cat;
+            renderCaffeine();
+        }
+
+        function addCaffeineEntry(name, mg) {
+            const key = getTodayKey();
+            if (!state.caffeineLogs[key]) state.caffeineLogs[key] = [];
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            state.caffeineLogs[key].unshift({ id: Date.now(), name, mg, time: timeStr });
+            localStorage.setItem('khram_cafLogs', JSON.stringify(state.caffeineLogs));
+            renderCaffeine();
+            updateHomeCaffeineCard();
+            showToast(`+${mg} mg ⚡`);
+        }
+
+        function addSmartV60Caffeine() {
+            const g = parseFloat(document.getElementById('smart-v60-grams').value) || 20;
+            const mg = Math.round(g * 8);
+            const name = state.lang === 'ar' ? `V60 (${g} جم)` : `V60 (${g}g)`;
+            addCaffeineEntry(name, mg);
+        }
+
+        function addCustomCaffeine() {
+            const name = document.getElementById('custom-caf-name').value.trim() || (state.lang === 'ar' ? 'مشروب مخصص' : 'Custom Drink');
+            const mg = parseInt(document.getElementById('custom-caf-mg').value) || 0;
+            if (mg <= 0) return;
+            addCaffeineEntry(name, mg);
+        }
+
+        function deleteCaffeineLog(id) {
+            const key = getTodayKey();
+            if (!state.caffeineLogs[key]) return;
+            state.caffeineLogs[key] = state.caffeineLogs[key].filter(item => item.id !== id);
+            localStorage.setItem('khram_cafLogs', JSON.stringify(state.caffeineLogs));
+            renderCaffeine();
+            updateHomeCaffeineCard();
+        }
+
+        function clearTodayCaffeine() {
+            state.caffeineLogs[getTodayKey()] = [];
+            localStorage.setItem('khram_cafLogs', JSON.stringify(state.caffeineLogs));
+            renderCaffeine();
+            updateHomeCaffeineCard();
+        }
+
+        function editCaffeineLimit() {
+            document.getElementById('limit-input').value = state.caffeineLimit;
+            const m = document.getElementById('limit-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeLimitModal() {
+            const m = document.getElementById('limit-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function saveCaffeineLimit() {
+            const val = parseInt(document.getElementById('limit-input').value) || 400;
+            state.caffeineLimit = Math.max(100, Math.min(800, val));
+            localStorage.setItem('khram_cafLimit', state.caffeineLimit);
+            closeLimitModal();
+            renderCaffeine();
+            updateHomeCaffeineCard();
+        }
+
+        function updateHomeCaffeineCard() {
+            const total = getTodayLogs().reduce((a, b) => a + b.mg, 0);
+            const pct = Math.min(100, Math.round((total / state.caffeineLimit) * 100));
+            document.getElementById('home-caffeine-summary').textContent = `${total} / ${state.caffeineLimit} mg`;
+            document.getElementById('home-caffeine-pct').textContent = `${pct}%`;
+        }
+
+        function renderCaffeine() {
+            const logs = getTodayLogs();
+            const total = logs.reduce((a, b) => a + b.mg, 0);
+            const limit = state.caffeineLimit;
+            const ratio = Math.min(1, total / limit);
+            const circumference = 314.16;
+
+            document.getElementById('caffeine-total-mg').textContent = total;
+            document.getElementById('caffeine-limit-mg').textContent = limit;
+            const ring = document.getElementById('caffeine-ring');
+            ring.style.strokeDashoffset = circumference * (1 - ratio);
+
+            const badge = document.getElementById('caffeine-status-badge');
+            const msg = document.getElementById('caffeine-status-msg');
+            const isAr = state.lang === 'ar';
+
+            if (total > limit) {
+                ring.setAttribute('stroke', '#ef4444');
+                badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-red-500/15 text-red-400';
+                badge.textContent = isAr ? 'تجاوزت الحد اليومي' : 'Daily Limit Exceeded';
+                msg.textContent = isAr ? 'يفضل الاكتفاء بالماء أو المشروبات الخالية من الكافيين لبقية اليوم.' : 'Consider switching to water or decaf for the rest of the day.';
+            } else if (total >= limit * 0.8) {
+                ring.setAttribute('stroke', '#f59e0b');
+                badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400';
+                badge.textContent = isAr ? 'اقتربت من الحد اليومي' : 'Near Daily Limit';
+                msg.textContent = isAr ? `تبقى لك ${limit - total} ملغ فقط للوصول إلى حدك اليومي.` : `Only ${limit - total}mg remaining before your daily limit.`;
+            } else {
+                ring.setAttribute('stroke', '#D8A35D');
+                badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500';
+                badge.textContent = isAr ? 'ضمن الحد الآمن' : 'Within Safe Limit';
+                msg.textContent = isAr ? `متبقي لك ${limit - total} ملغ من حدك اليومي الموصى به.` : `${limit - total}mg remaining of your daily allowance.`;
+            }
+
+            // Category buttons styling
+            const activeCls = 'bg-gradient-to-r from-amberGold to-copper text-espresso';
+            const idleCls = 'bg-black/5 dark:bg-roast text-lightMuted dark:text-latte border border-black/5 dark:border-white/5';
+            document.querySelectorAll('.caf-cat-btn').forEach(btn => {
+                const c = btn.getAttribute('data-cafcat');
+                btn.className = `caf-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${state.cafCat === c ? activeCls : idleCls}`;
+            });
+
+            document.getElementById('caffeine-v60-smart').classList.toggle('hidden', state.cafCat !== 'filter');
+
+            const grid = document.getElementById('caffeine-drinks-grid');
+            if (state.cafCat === 'custom') {
+                grid.className = 'block';
+                grid.innerHTML = `
+                <div class="rounded-2xl p-4 bg-lightCard dark:bg-roast border border-black/5 dark:border-white/5 flex flex-col sm:flex-row gap-2.5">
+                    <input type="text" id="custom-caf-name" placeholder="${isAr ? 'اسم المشروب' : 'Drink name'}" class="flex-1 px-3 py-2 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-xs font-bold">
+                    <input type="number" id="custom-caf-mg" placeholder="${isAr ? 'الكافيين (ملغ)' : 'Caffeine (mg)'}" class="w-full sm:w-32 tabular-nums px-3 py-2 rounded-xl bg-black/5 dark:bg-espresso border border-black/10 dark:border-white/10 text-xs font-bold">
+                    <button onclick="addCustomCaffeine()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amberGold to-copper text-espresso text-xs font-extrabold">+ ${t('addBtn')}</button>
+                </div>`;
+            } else {
+                grid.className = 'grid grid-cols-2 sm:grid-cols-3 gap-2.5';
+                const items = CAFFEINE_DRINKS[state.cafCat] || [];
+                grid.innerHTML = items.map(item => {
+                    const label = isAr ? item.nameAr : item.nameEn;
+                    return `
+                    <button onclick="addCaffeineEntry('${label.replace(/'/g, "\\'")}', ${item.mg})" class="p-3 rounded-2xl bg-lightCard dark:bg-roast border border-black/5 dark:border-white/5 hover:border-amberGold/50 text-start transition-all active:scale-95">
+                        <div class="text-xl mb-1">${item.icon}</div>
+                        <div class="text-xs font-bold text-lightText dark:text-cream truncate">${label}</div>
+                        <div class="tabular-nums text-[11px] font-bold text-copper dark:text-amberGold mt-0.5">${item.mg} mg</div>
+                    </button>`;
+                }).join('');
+            }
+
+            // Daily Log
+            const logEl = document.getElementById('caffeine-log-list');
+            if (!logs.length) {
+                logEl.innerHTML = `<p class="text-xs text-center text-lightMuted dark:text-latte py-3">${t('emptyLog')}</p>`;
+            } else {
+                logEl.innerHTML = logs.map(l => `
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-black/[0.03] dark:bg-espresso/60 text-xs">
+                    <div>
+                        <span class="font-bold text-lightText dark:text-cream">${l.name}</span>
+                        <span class="tabular-nums text-[10px] text-lightMuted dark:text-latte ms-2">${l.time}</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="tabular-nums font-bold text-copper dark:text-amberGold">${l.mg} mg</span>
+                        <button onclick="deleteCaffeineLog(${l.id})" class="text-red-400 hover:text-red-300">✕</button>
+                    </div>
+                </div>`).join('');
+            }
+        }
+
+        // =====================================================================
+        // 14. IMPROVE MY COFFEE (تحسين قهوتي ✨)
+        // =====================================================================
+        function setRoastLevel(level) {
+            state.improveRoast = level;
+            renderImprove();
+        }
+
+        function setImproveIssue(issue) {
+            state.improveIssue = issue;
+            renderImprove();
+        }
+
+        function renderImprove() {
+            const activeCls = 'bg-amberGold/20 border-amberGold text-copper dark:text-amberGold';
+            const idleCls = 'bg-black/5 dark:bg-espresso border-black/10 dark:border-white/10 text-lightMuted dark:text-latte';
+
+            ['light', 'medium', 'dark'].forEach(r => {
+                document.getElementById(`roast-${r}`).className = `py-2 rounded-xl text-xs font-bold border transition-all ${state.improveRoast === r ? activeCls : idleCls}`;
+            });
+
+            const isAr = state.lang === 'ar';
+            const grid = document.getElementById('improve-issues-grid');
+            grid.innerHTML = Object.keys(IMPROVE_DATA).map(key => {
+                const item = IMPROVE_DATA[key];
+                const isSel = state.improveIssue === key;
+                return `
+                <button onclick="setImproveIssue('${key}')" class="p-3 rounded-2xl border text-center transition-all ${isSel ? activeCls : 'bg-lightCard dark:bg-roast border-black/5 dark:border-white/5 text-lightText dark:text-cream'}">
+                    <div class="text-2xl mb-1">${item.icon}</div>
+                    <div class="text-xs font-bold">${isAr ? item.labelAr : item.labelEn}</div>
+                </button>`;
+            }).join('');
+
+            const data = IMPROVE_DATA[state.improveIssue];
+            const roastNoteAr = state.improveRoast === 'light'
+                ? 'ملاحظة للتحميص الفاتح: يحتاج حرارة أعلى (92–94°C) واستخلاصاً أطول قليلاً.'
+                : (state.improveRoast === 'dark' ? 'ملاحظة للتحميص الغامق: يفضل حرارة أقل (86–89°C) وطحنة أخشن قليلاً.' : 'ملاحظة للتحميص الوسط: الحرارة المثالية غالباً بين 89–92°C.');
+            const roastNoteEn = state.improveRoast === 'light'
+                ? 'Light roast tip: Benefits from higher temp (92–94°C) and slightly finer grind.'
+                : (state.improveRoast === 'dark' ? 'Dark roast tip: Works best with lower temp (86–89°C) and coarser grind.' : 'Medium roast tip: Sweet spot is typically 89–92°C.');
+
+            const tips = isAr ? data.tipsAr : data.tipsEn;
+            document.getElementById('improve-result-card').innerHTML = `
+                <div class="space-y-1">
+                    <h3 class="text-base font-extrabold text-copper dark:text-amberGold">${data.icon} ${isAr ? data.labelAr : data.labelEn}</h3>
+                    <p class="text-xs sm:text-sm text-lightMuted dark:text-latte">${isAr ? data.causeAr : data.causeEn}</p>
+                </div>
+                <ul class="space-y-2 text-xs sm:text-sm text-lightText dark:text-cream">
+                    ${tips.map(tip => `<li class="flex items-start gap-2"><span class="text-amberGold">•</span><span>${tip}</span></li>`).join('')}
+                </ul>
+                <div class="px-3 py-2 rounded-xl bg-amberGold/10 border border-amberGold/20 text-[11px] font-semibold text-copper dark:text-amberGold">
+                    💡 ${isAr ? roastNoteAr : roastNoteEn}
+                </div>
+                <p class="text-[10px] text-lightMuted/75 dark:text-latte/60 pt-2 border-t border-black/5 dark:border-white/5">
+                    ${isAr ? 'المصادر المعتمدة:' : 'Sources:'} ${data.sources}
+                </p>
+            `;
+        }
+
+        // =====================================================================
+        // 15. UTILITIES (FORMAT, COPY SNAP, TOAST)
+        // =====================================================================
+        function formatSec(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${m}:${String(s).padStart(2, '0')}`;
+        }
+
+        function copySnap() {
+            const ta = document.createElement('textarea');
+            ta.value = 'x5sav';
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            showToast(state.lang === 'ar' ? 'تم نسخ حساب السناب: x5sav ✓' : 'Copied Snap: x5sav ✓');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            el.classList.remove('opacity-0');
+            el.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove('opacity-100');
+                el.classList.add('opacity-0');
+            }, 2600);
+        }
+
+        // =====================================================================
+        // 16. SHARE RECIPE AS IMAGE (CANVAS) OR TEXT
+        // =====================================================================
+        let shareTargetRecipe = null;
+        let shareImageDataUrl = '';
+
+        function openShareModalById(recipeId) {
+            const rec = getAllRecipes().find(r => r.id === recipeId);
+            if (!rec) return;
+            openShareModalWithRecipe(JSON.parse(JSON.stringify(rec)));
+        }
+
+        function openShareModalCurrentBrew() {
+            if (!brew.data) return;
+            openShareModalWithRecipe(JSON.parse(JSON.stringify(brew.data)));
+        }
+
+        async function openShareModalWithRecipe(rec) {
+            shareTargetRecipe = rec;
+            shareImageDataUrl = '';
+            const modal = document.getElementById('share-modal');
+            const loading = document.getElementById('share-loading');
+            const img = document.getElementById('share-preview-img');
+
+            loading.classList.remove('hidden');
+            img.classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            try {
+                shareImageDataUrl = await renderRecipeToCanvas(rec);
+                img.src = shareImageDataUrl;
+                loading.classList.add('hidden');
+                img.classList.remove('hidden');
+            } catch (e) {
+                loading.textContent = state.lang === 'ar' ? 'تعذر إنشاء الصورة' : 'Could not generate image';
+            }
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById('share-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function formatRecipeAsText(rec) {
+            const isAr = state.lang === 'ar';
+            const steps = computeSteps(rec);
+            const totalSec = steps.length ? steps[steps.length - 1].end : 0;
+            const totalLiquid = Math.round(rec.coffee * rec.ratio);
+            const hotWater = getHotWater(rec);
+            const name = isAr ? (rec.nameAr || rec.nameEn) : (rec.nameEn || rec.nameAr);
+            const summary = isAr ? (rec.summaryAr || rec.summaryEn || '') : (rec.summaryEn || rec.summaryAr || '');
+            const typeText = rec.type === 'hot' ? (isAr ? '🔥 حار' : '🔥 Hot') : (isAr ? '🧊 بارد' : '🧊 Cold');
+
+            let lines = [];
+            lines.push(`☕ ${name} (${typeText})`);
+            if (summary) lines.push(`${summary}`);
+            lines.push('');
+            if (isAr) {
+                lines.push(`⚖️ البن: ${rec.coffee} جم | 💧 الماء: ${hotWater} مل | الريشيو: 1:${rec.ratio}`);
+                lines.push(`🌡️ الحرارة: ${rec.temp}°C | ⏱️ الوقت المتوقع: ${formatSec(totalSec)}`);
+                if (rec.type === 'cold' && rec.iceGrams > 0) {
+                    const icePct = totalLiquid > 0 ? Math.round((rec.iceGrams / totalLiquid) * 100) : 0;
+                    lines.push(`🧊 الثلج في السيرفر: ${rec.iceGrams} جم (${icePct}%)`);
+                }
+                lines.push('');
+                lines.push('📋 خطوات التحضير:');
+            } else {
+                lines.push(`⚖️ Coffee: ${rec.coffee}g | 💧 Water: ${hotWater}ml | Ratio: 1:${rec.ratio}`);
+                lines.push(`🌡️ Temp: ${rec.temp}°C | ⏱️ Time: ${formatSec(totalSec)}`);
+                if (rec.type === 'cold' && rec.iceGrams > 0) {
+                    const icePct = totalLiquid > 0 ? Math.round((rec.iceGrams / totalLiquid) * 100) : 0;
+                    lines.push(`🧊 Ice in Server: ${rec.iceGrams}g (${icePct}%)`);
+                }
+                lines.push('');
+                lines.push('📋 Brewing Steps:');
+            }
+
+            steps.forEach((s, i) => {
+                let stepTitle = isAr ? (s.nameAr || s.nameEn) : (s.nameEn || s.nameAr);
+                if (rec.splitCoffee && s.isHalfCoffeeStart) {
+                    stepTitle = isAr ? `الترطيب (${s.halfCoffee} جم بن فقط)` : `Bloom (${s.halfCoffee}g coffee only)`;
+                } else if (rec.splitCoffee && s.isTare) {
+                    stepTitle = isAr ? `إضافة ${s.halfCoffee} جم البن المتبقي + تصفير الميزان (0.0)` : `Add remaining ${s.halfCoffee}g coffee + Tare (0.0)`;
+                }
+                const timeWin = `${formatSec(s.start)}–${formatSec(s.end)}`;
+                if (s.isTare) {
+                    lines.push(`${i + 1}. ${stepTitle} (${timeWin})`);
+                } else {
+                    const extra = s.afterTare ? (isAr ? ` • الإجمالي ${s.totalWater}مل` : ` • Total ${s.totalWater}ml`) : '';
+                    lines.push(`${i + 1}. ${stepTitle}: +${s.amount}ml → ${s.scaleTarget}ml${extra} (${timeWin})`);
+                }
+            });
+
+            const rating = rec.id ? (state.ratings[rec.id] || 0) : 0;
+            const note = rec.id ? (state.notes[rec.id] || '').trim() : '';
+            if (rating > 0 || note) {
+                lines.push('');
+                if (rating > 0) lines.push(`${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}`);
+                if (note) lines.push(`📝 ${note}`);
+            }
+
+            lines.push('');
+            lines.push(isAr ? 'خُرام | Khram ☕' : 'Khram | خُرام ☕');
+            return lines.join('\n');
+        }
+
+        // Helper: draw rounded rectangle path
+        function roundRectPath(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        // Render high-resolution recipe card image with Khram logo footer
+        async function renderRecipeToCanvas(rec) {
+            if (document.fonts && document.fonts.ready) {
+                await document.fonts.ready;
+            }
+
+            const isAr = state.lang === 'ar';
+            const steps = computeSteps(rec);
+            const totalSec = steps.length ? steps[steps.length - 1].end : 0;
+            const totalLiquid = Math.round(rec.coffee * rec.ratio);
+            const hotWater = getHotWater(rec);
+            const rating = rec.id ? (state.ratings[rec.id] || 0) : 0;
+            const note = rec.id ? (state.notes[rec.id] || '').trim() : '';
+            const hasIce = rec.type === 'cold' && rec.iceGrams > 0;
+
+            const W = 1080;
+            const pad = 64;
+            const stepRowH = 104;
+            const headerH = 230;
+            const specsH = hasIce ? 210 : 145;
+            const stepsH = 70 + steps.length * (stepRowH + 16);
+            const noteH = (rating > 0 || note) ? 130 : 0;
+            const footerH = 220;
+            const H = Math.max(1350, pad * 2 + headerH + specsH + stepsH + noteH + footerH + 40);
+
+            const canvas = document.getElementById('share-canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+            ctx.direction = isAr ? 'rtl' : 'ltr';
+
+            // 1. Luxury Espresso Dark Gradient Background
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0, '#16100C');
+            bgGrad.addColorStop(0.55, '#120D0A');
+            bgGrad.addColorStop(1, '#0E0A08');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Subtle top radial warm glow
+            const glow = ctx.createRadialGradient(W / 2, 160, 40, W / 2, 160, 560);
+            glow.addColorStop(0, 'rgba(216, 163, 93, 0.12)');
+            glow.addColorStop(1, 'rgba(216, 163, 93, 0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, W, H);
+
+            // Outer Golden Frame Border
+            roundRectPath(ctx, 30, 30, W - 60, H - 60, 40);
+            ctx.strokeStyle = 'rgba(216, 163, 93, 0.35)';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            let y = 95;
+
+            // 2. Top Header: Hot/Cold Pill + Recipe Name + Summary
+            const pillText = rec.type === 'hot' ? (isAr ? '🔥  وصفة حارة' : '🔥  HOT BREW') : (isAr ? '🧊  وصفة باردة' : '🧊  COLD BREW');
+            ctx.font = `700 26px ${isAr ? 'Tajawal' : 'Outfit'}, sans-serif`;
+            const pillW = Math.max(200, ctx.measureText(pillText).width + 56);
+            roundRectPath(ctx, (W - pillW) / 2, y, pillW, 50, 25);
+            ctx.fillStyle = rec.type === 'hot' ? 'rgba(249, 115, 22, 0.16)' : 'rgba(56, 189, 248, 0.16)';
+            ctx.fill();
+            ctx.strokeStyle = rec.type === 'hot' ? 'rgba(249, 115, 22, 0.45)' : 'rgba(56, 189, 248, 0.45)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.fillStyle = rec.type === 'hot' ? '#FB923C' : '#38BDF8';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(pillText, W / 2, y + 26);
+
+            y += 95;
+            const title = isAr ? (rec.nameAr || rec.nameEn) : (rec.nameEn || rec.nameAr);
+            ctx.font = `800 50px ${isAr ? 'Tajawal' : 'Outfit'}, sans-serif`;
+            ctx.fillStyle = '#F5EFE6';
+            ctx.fillText(title, W / 2, y, W - pad * 2);
+
+            y += 56;
+            const summary = isAr ? (rec.summaryAr || rec.summaryEn || '') : (rec.summaryEn || rec.summaryAr || '');
+            ctx.font = `500 27px ${isAr ? 'Tajawal' : 'Outfit'}, sans-serif`;
+            ctx.fillStyle = '#A89B8C';
+            ctx.fillText(summary, W / 2, y, W - pad * 2);
+
+            // 3. Specs Strip (5 cards)
+            y += 62;
+            const specs = [
+                { label: isAr ? 'البن' : 'Coffee', val: `${rec.coffee}g` },
+                { label: hasIce ? (isAr ? 'الماء الساخن' : 'Hot Water') : (isAr ? 'الماء' : 'Water'), val: `${hotWater}ml` },
+                { label: isAr ? 'الريشيو' : 'Ratio', val: `1:${rec.ratio}` },
+                { label: isAr ? 'الحرارة' : 'Temp', val: `${rec.temp}°C` },
+                { label: isAr ? 'الوقت' : 'Time', val: formatSec(totalSec) }
+            ];
+            const cardGap = 16;
+            const cardW = (W - pad * 2 - cardGap * 4) / 5;
+            specs.forEach((sp, i) => {
+                const cx = isAr
+                    ? W - pad - (i + 1) * cardW - i * cardGap
+                    : pad + i * (cardW + cardGap);
+                roundRectPath(ctx, cx, y, cardW, 118, 22);
+                ctx.fillStyle = '#1E1611';
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(216, 163, 93, 0.22)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.font = `600 22px ${isAr ? 'Tajawal' : 'Outfit'}, sans-serif`;
+                ctx.fillStyle = '#A89B8C';
+                ctx.textAlign = 'center';
+                ctx.fillText(sp.label, cx + cardW / 2, y + 36);
+
+                ctx.font = `800 34px Outfit, sans-serif`;
+                ctx.fillStyle = i === 1 ? '#D8A35D' : '#F5EFE6';
+                ctx.fillText(sp.val, cx + cardW / 2, y + 82);
+            });
+
+            y += 136;
+            if (hasIce) {
+                const icePct = totalLiquid > 0 ? Math.round((rec.iceGrams / totalLiquid) * 100) : 0;
+                roundRectPath(ctx, pad, y, W - pad * 2, 58, 18);
+                ctx.fillStyle = 'rgba(56, 189, 248, 0.12)';
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.3)';
+                ctx.stroke();
+                ctx.font = `700 26px ${isAr ? 'Tajawal' : 'Outfit'}, sans-serif`;
+                ctx.fillStyle = '#7DD3FC';
+                ctx.textAlign = 'center';
+                const iceTxt = isAr
+                    ? `🧊 الثلج في السيرفر: ${rec.iceGrams} جم (${icePct}%)`
+                    : `🧊 Ice in Server: ${rec.iceGrams}g (${icePct}%)`;
+                ctx.fillText(iceTxt, W / 2, y + 30);
+                y += 78;
+            } else {
+                y += 16;
+            }
+
+            // 4. Steps Section
+            ctx.font = `800 30px ${isAr ? 'Tajawal' : 'Outfit'}, sans-serif`;
+            ctx.fillStyle = '#D8A35D';
+            ctx.textAlign = isAr ? 'right' : 'left';
+            ctx.fillText(isAr ? 'خطوات التحضير' : 'Brewing Steps', isAr ? W - pad : pad, y + 18);
+            y += 54;
+
+            steps.forEach((s, i) => {
+                roundRectPath(ctx, pad, y, W - pad * 2, stepRowH, 24);
+                ctx.fillStyle = s.isTare ? 'rgba(216, 163, 93, 0.14)' : '#1E1611';
+                ctx.fill();
+                ctx.strokeStyle = s.isTare ? 'rgba(216, 163, 93, 0.55)' : 'rgba(255, 255, 255, 0.06)';
+                ctx.lineWidth = s.isTare ? 2 : 1.5;
+                ctx.stroke();
+
+                // Step number badge
+                const numX = isAr ? W - pad - 48 : pad + 48;
+                roundRectPath(ctx, numX - 24, y + 28, 48, 48, 14);
+                ctx.fillStyle = 'rgba(216, 163, 93, 0.18)';
+                ctx.fill();
+                ctx.font = `800 24px Outfit, sans-serif`;
+                ctx.fillStyle = '#D8A35D';
+                ctx.textAlign = 'center';
+                ctx.fillText(String(i + 1), numX, y + 53);
+
+                // Step title & time window
+                let stepTitle = isAr ? (s.nameAr || s.nameEn) : (s.nameEn || s.nameAr);
+                if (rec.splitCoffee && s.isHalfCoffeeStart) {
+                    stepTitle = isAr ? `الترطيب (${s.halfCoffee} جم بن فقط)` : `Bloom (${s.halfCoffee}g coffee only)`;
+                } else if (rec.splitCoffee && s.isTare) {
+                    stepTitle = isAr ? `إضافة ${s.halfCoffee} جم البن المتبقي + تصفير الميزان` : `Add ${s.halfCoffee}g coffee + Tare (0.0)`;
+                }
+                const textX = isAr ? W - pad - 92 : pad + 92;
+                ctx.textAlign = isAr ? 'right' : 'left';
+                ctx.font = `700 28px ${isAr ? 'Tajawal' : 'Outfit'}, sans-serif`;
+                ctx.fillStyle = '#F5EFE6';
+                ctx.fillText(stepTitle, textX, y + 38, W - pad * 2 - 320);
+
+                ctx.font = `600 22px Outfit, sans-serif`;
+                ctx.fillStyle = '#A89B8C';
+                ctx.fillText(`${formatSec(s.start)} – ${formatSec(s.end)} (${s.duration}${isAr ? 'ث' : 's'})`, textX, y + 74);
+
+                // Right/Left Scale Value or Tare Badge
+                const valX = isAr ? pad + 28 : W - pad - 28;
+                ctx.textAlign = isAr ? 'left' : 'right';
+                if (s.isTare) {
+                    ctx.font = `800 26px ${isAr ? 'Tajawal' : 'Outfit'}, sans-serif`;
+                    ctx.fillStyle = '#F6D28B';
+                    ctx.fillText(isAr ? 'تصفير 0.0' : 'TARE 0.0', valX, y + 53);
+                } else {
+                    ctx.font = `800 34px Outfit, sans-serif`;
+                    ctx.fillStyle = '#D8A35D';
+                    ctx.fillText(`${s.scaleTarget}ml`, valX, y + 40);
+
+                    ctx.font = `600 21px Outfit, sans-serif`;
+                    ctx.fillStyle = '#A89B8C';
+                    const sub = `+${s.amount}ml${s.afterTare ? ` (${s.totalWater}ml)` : ''}`;
+                    ctx.fillText(sub, valX, y + 74);
+                }
+
+                y += stepRowH + 16;
+            });
+
+            // 5. Optional Rating & Note Box
+            if (rating > 0 || note) {
+                y += 10;
+                roundRectPath(ctx, pad, y, W - pad * 2, 108, 22);
+                ctx.fillStyle = 'rgba(216, 163, 93, 0.08)';
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(216, 163, 93, 0.25)';
+                ctx.stroke();
+
+                ctx.textAlign = 'center';
+                if (rating > 0) {
+                    ctx.font = `700 30px sans-serif`;
+                    ctx.fillStyle = '#D8A35D';
+                    ctx.fillText('★'.repeat(rating) + '☆'.repeat(5 - rating), W / 2, y + (note ? 36 : 56));
+                }
+                if (note) {
+                    ctx.font = `500 24px ${isAr ? 'Tajawal' : 'Outfit'}, sans-serif`;
+                    ctx.fillStyle = '#F5EFE6';
+                    ctx.fillText(note, W / 2, y + (rating > 0 ? 78 : 56), W - pad * 2 - 48);
+                }
+                y += 126;
+            }
+
+            // 6. Mandatory Bottom Brand Footer (خُرام | KHRAM Vector Logo)
+            const footerY = H - 205;
+            // Subtle divider line
+            ctx.beginPath();
+            ctx.moveTo(pad + 60, footerY);
+            ctx.lineTo(W - pad - 60, footerY);
+            ctx.strokeStyle = 'rgba(216, 163, 93, 0.22)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            // Golden Gradient for Brand
+            const goldGrad = ctx.createLinearGradient(W / 2 - 180, footerY + 25, W / 2 + 180, footerY + 125);
+            goldGrad.addColorStop(0, '#F6D28B');
+            goldGrad.addColorStop(0.5, '#D8A35D');
+            goldGrad.addColorStop(1, '#A66A38');
+
+            // Draw Stylized V60 Dripper Icon + Droplets on Left of Brand Text
+            const iconCx = W / 2 - 125;
+            const iconTop = footerY + 34;
+            ctx.save();
+            ctx.strokeStyle = goldGrad;
+            ctx.fillStyle = goldGrad;
+            ctx.lineWidth = 4.5;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+
+            // V60 Cone
+            ctx.beginPath();
+            ctx.moveTo(iconCx - 34, iconTop + 6);
+            ctx.lineTo(iconCx + 34, iconTop + 6);
+            ctx.lineTo(iconCx + 10, iconTop + 50);
+            ctx.lineTo(iconCx + 10, iconTop + 62);
+            ctx.lineTo(iconCx - 10, iconTop + 62);
+            ctx.lineTo(iconCx - 10, iconTop + 50);
+            ctx.closePath();
+            ctx.stroke();
+
+            // Rim ellipse
+            ctx.beginPath();
+            ctx.ellipse(iconCx, iconTop + 6, 34, 7, 0, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Handle
+            ctx.beginPath();
+            ctx.arc(iconCx + 27, iconTop + 26, 11, -Math.PI / 2.2, Math.PI / 2.2);
+            ctx.stroke();
+
+            // Dripping Coffee Droplets
+            ctx.beginPath();
+            ctx.arc(iconCx, iconTop + 76, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(iconCx, iconTop + 91, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Brand Wordmark "خُرام" + "KHRAM"
+            ctx.direction = 'ltr';
+            ctx.textAlign = 'left';
+            const textStartX = W / 2 - 60;
+            ctx.font = `700 62px 'Reem Kufi', Tajawal, sans-serif`;
+            ctx.fillStyle = goldGrad;
+            ctx.fillText('خُرام', textStartX, footerY + 72);
+
+            ctx.font = `700 22px Outfit, sans-serif`;
+            ctx.fillStyle = '#D8A35D';
+            ctx.fillText('K H R A M', textStartX + 4, footerY + 112);
+
+            // Subtle Caption Below (Brand only — no personal name)
+            ctx.direction = isAr ? 'rtl' : 'ltr';
+            ctx.textAlign = 'center';
+            ctx.font = `500 20px ${isAr ? 'Tajawal' : 'Outfit'}, sans-serif`;
+            ctx.fillStyle = 'rgba(168, 155, 140, 0.78)';
+            ctx.fillText(isAr ? 'خُرام للقهوة المختصة' : 'Khram Specialty Coffee', W / 2, footerY + 158);
+
+            return canvas.toDataURL('image/png');
+        }
+
+        async function shareRecipeImage() {
+            if (!shareImageDataUrl) return;
+            try {
+                const res = await fetch(shareImageDataUrl);
+                const blob = await res.blob();
+                const file = new File([blob], 'khram-recipe.png', { type: 'image/png' });
+                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: state.lang === 'ar' ? 'وصفة قهوة من خُرام' : 'Khram Coffee Recipe'
+                    });
+                    return;
+                }
+            } catch (e) {}
+            // Fallback: download image
+            downloadRecipeImage();
+        }
+
+        function downloadRecipeImage() {
+            if (!shareImageDataUrl) return;
+            const a = document.createElement('a');
+            a.href = shareImageDataUrl;
+            a.download = 'khram-recipe.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast(t('savedImgToast'));
+        }
+
+        async function shareRecipeText() {
+            if (!shareTargetRecipe) return;
+            const text = formatRecipeAsText(shareTargetRecipe);
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: state.lang === 'ar' ? 'وصفة قهوة من خُرام' : 'Khram Coffee Recipe',
+                        text
+                    });
+                    return;
+                } catch (e) {}
+            }
+            copyRecipeText();
+        }
+
+        function copyRecipeText() {
+            if (!shareTargetRecipe) return;
+            const text = formatRecipeAsText(shareTargetRecipe);
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            showToast(t('copiedTextToast'));
+        }
+    </script>
+</body>
+</html>
